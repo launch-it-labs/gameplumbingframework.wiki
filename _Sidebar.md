@@ -1,4 +1,3 @@
-== Sidebar ==
 * [Install](https://github.com/launch-it-labs/gameplumbingframework/wiki)
 
 * [Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/components)
