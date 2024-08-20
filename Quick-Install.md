@@ -1,10 +1,3 @@
----
-title: "Install"
----
-
-import AWSform from "../components/AWSform";
-import Video from "../components/Video";
-
 # <center>Install GPF in 10 minutes</center>
 
 ## 1. Download the Package
@@ -17,7 +10,7 @@ import Video from "../components/Video";
 
 _Tested using Unity 2021.3_
 
-1.Create a new Unity 2021.3 project in Unity
+1.Create a new Unity project in Unity
 
 2.Double click the downloaded package and import all to create a new project with GPF installed.
 
