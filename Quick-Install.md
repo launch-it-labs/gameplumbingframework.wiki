@@ -25,7 +25,10 @@ Now that we have GPF installed in our project and can develop locally, we want t
 
 Game Plumbing Framework uses Amazon Web Services (AWS) to make deploying backends quick and easy. This is only for development, as we can provide the docker so you can host the production environment where ever you like.
 
-a.[Create an IAM user.  Put this user in the Admin Group. Then create access keys for that user ](https://www.youtube.com/watch?v=F9CoGojcviY)
+a.[Create a new IAM user](https://www.youtube.com/watch?v=F9CoGojcviY)
+  a1. You can name it gpf_cli (or whatever you want to call it).
+  a2. Add the `AdministratorAccess` policy to that user. 
+  a3. Create cli access keys for that user.
 
 b.[Download and configure the keys for that user onto your development machine.](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-creds)
 
