@@ -33,79 +33,6 @@ b.[Download and configure the keys for that user onto your development machine.]
 
 _We use your AWS ID to ensure the stack is installed on the intended account and to track registrations. Your ID will be stored securely and not be shared_.
 
-## AWS Registration Form
-
-<form id="aws-form">
-  <strong>
-    <label for="name" class="aws-form-label">Name:
-      <input id="name" type="text" required>
-    </label>
-  </strong>
-  <br>
-  <strong>
-    <label for="email" class="aws-form-label">Email:
-      <input id="email" type="email" required>
-    </label>
-  </strong>
-  <br>
-  <strong>
-    <label for="awsid" class="aws-form-label">AWS ID:
-      <input id="awsid" type="text" required pattern="\d{12}" title="AWS ID must be a 12-digit number">
-    </label>
-  </strong>
-  <br>
-  <input type="submit" id="submit-button" value="Submit" style="background-color: #21447c; color: #fff; padding: 10px 25px; border: none; text-transform: capitalize; font-size: 16px; border-radius: 5px; cursor: pointer;">
-</form>
-
-<div id="status-message" style="margin-top: 10px;"></div>
-
-<script>
-  document.getElementById('aws-form').addEventListener('submit', function(event) {
-    event.preventDefault();
-
-    var name = document.getElementById('name').value;
-    var email = document.getElementById('email').value;
-    var awsid = document.getElementById('awsid').value;
-
-    // Simple email and AWS ID validation
-    var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    var awsIdPattern = /^\d{12}$/;
-
-    if (!emailPattern.test(email)) {
-      document.getElementById('status-message').innerText = "Invalid email address, please try again.";
-      document.getElementById('status-message').style.color = "red";
-      return;
-    }
-
-    if (!awsIdPattern.test(awsid)) {
-      document.getElementById('status-message').innerText = "Invalid AWS ID, please try again.";
-      document.getElementById('status-message').style.color = "red";
-      return;
-    }
-
-    document.getElementById('status-message').innerText = "Submitting...";
-    document.getElementById('status-message').style.color = "blue";
-
-    fetch("https://nzulb1xx6e.execute-api.us-west-2.amazonaws.com/Prod/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, email: email, awsid: awsid }),
-    })
-    .then(response => {
-      if (!response.ok) throw new Error("Server error");
-      return response.json();
-    })
-    .then(data => {
-      document.getElementById('status-message').innerText = "Key Sent. Check your inbox.";
-      document.getElementById('status-message').style.color = "green";
-    })
-    .catch(error => {
-      document.getElementById('status-message').innerText = "Something went wrong.";
-      document.getElementById('status-message').style.color = "red";
-    });
-  });
-</script>
-
 
 ## 5. Configure Unity for Remote Mode
 
@@ -157,3 +84,5 @@ b.Run the unit tests in `Test Runner` again. They should take a longer time sinc
 c.When the tests have all run you can look into your AWS console to see activity. You should be able to find the stack under CloudFormation. Clicking on resources in CloudFormation will let you go straight to the ECSCluster where you can view logs.
 
 d.Reset remote state using `GPF -> Settings-> Stack Manager`.
+
+8. [Review code using our walkthrough.](https://github.com/launch-it-labs/gameplumbingframework/wiki/leaderboard_walkthrough)
