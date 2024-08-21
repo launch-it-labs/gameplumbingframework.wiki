@@ -85,4 +85,4 @@ c.When the tests have all run you can look into your AWS console to see activity
 
 d.Reset remote state using `GPF -> Settings-> Stack Manager`.
 
-8. [Review code using our walkthrough.](https://github.com/launch-it-labs/gameplumbingframework/wiki/leaderboard_walkthrough)
+## 8. [Review code using our walkthrough.](https://github.com/launch-it-labs/gameplumbingframework/wiki/leaderboard_walkthrough)
