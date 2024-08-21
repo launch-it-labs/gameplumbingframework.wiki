@@ -1,4 +1,4 @@
-[Install](https://github.com/launch-it-labs/gameplumbingframework/wiki)
+[Install](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install)
 
 [Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/components)
 
