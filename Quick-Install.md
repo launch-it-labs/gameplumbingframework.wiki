@@ -21,16 +21,78 @@ Now that we have GPF installed in our project and can develop locally, we want t
 | AWS CLI      | aws --version        | 2.0 or later     | <a href="https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html" target="_blank">Get AWS CLI</a> |
 | .NET 7.0 SDK | dotnet --list-sdks   | 7.0(exactly)     | <a href="https://dotnet.microsoft.com/en-us/download/dotnet/7.0" target="_blank">Get .NET 7.0 SDK</a> |
 
-## 3. Set up your AWS Account
+## 3. Set Up Your AWS Account
 
-Game Plumbing Framework uses Amazon Web Services (AWS) to make deploying backends quick and easy. This is only for development, as we can provide the docker so you can host the production environment where ever you like.
+The Game Plumbing Framework leverages Amazon Web Services (AWS) to simplify the deployment of development backends. This setup is intended for development purposes only. For production, we provide Docker containers, allowing you to host your environment wherever you prefer.
 
-a.[Create a new IAM user](https://www.youtube.com/watch?v=F9CoGojcviY)
-  a1. You can name it gpf_cli (or whatever you want to call it).
-  a2. Add the `AdministratorAccess` policy to that user. 
-  a3. Create cli access keys for that user.
+### 3.1 Create a New IAM User
 
-b.[Download and configure the keys for that user onto your development machine.](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-creds)
+To securely manage access to your AWS resources, you'll need to create a new IAM (Identity and Access Management) user.
+
+1. **Sign in to the AWS Management Console:**
+   - Navigate to [AWS Management Console](https://aws.amazon.com/console/).
+   - Log in with your AWS account credentials.
+
+2. **Access the IAM Dashboard:**
+   - In the AWS Management Console, search for "IAM" in the search bar.
+   - Select "IAM" to open the IAM Dashboard.
+
+3. **Create a New User:**
+   - In the left-hand menu, click on "Users," then click the "Add User" button.
+   - Enter a user name, such as `gpf_cli`, or choose a name that suits your project.
+
+### 3.2 Assign Permissions to the User
+
+To allow the new IAM user to perform necessary operations, assign the `AdministratorAccess` policy.
+
+1. **Set Permissions:**
+   - Under "Set permissions," choose "Attach policies directly."
+   - In the search bar, type `AdministratorAccess` and select the corresponding policy from the list.
+   - Click "Next: Tags" (optional) and then "Next: Review."
+
+2. **Review and Create User:**
+   - Review the details to ensure everything is correct.
+   - Click "Create user."
+
+### 3.3 Generate CLI Access Keys
+
+CLI (Command Line Interface) access keys are needed to interact with AWS services from your development environment.
+
+1. **Create Access Keys:**
+   - After creating the user, you will see an option to generate access keys.
+   - Click "Create access key" to generate the keys.
+
+2. **Download the Access Keys:**
+   - Download the `.csv` file containing the Access Key ID and Secret Access Key.
+   - **Important:** Store these keys securely. You won't be able to retrieve the Secret Access Key again.
+
+### 3.4 Configure AWS CLI on Your Development Machine
+
+To interact with AWS from your development environment, configure the AWS CLI with the access keys.
+
+1. **Install AWS CLI (if not already installed):**
+   - Follow the installation instructions for your operating system [here](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+
+2. **Configure AWS CLI:**
+   - Open your terminal or command prompt.
+   - Run the following command: 
+
+     ```bash
+     aws configure
+     ```
+   - Enter the Access Key ID and Secret Access Key when prompted.
+   - Specify your preferred default region (e.g., `us-west-2`).
+   - Set the default output format (e.g., `json`).
+
+3. **Verify the Configuration:**
+   - Run a simple AWS CLI command, such as:
+
+     ```bash
+     aws s3 ls
+     ```
+   - If configured correctly, the command should return a list of your S3 buckets (if any).
+
+You’ve successfully set up your AWS account and configured CLI access for the Game Plumbing Framework!
 
 ## 4. Register your AWS account ID with us
 
