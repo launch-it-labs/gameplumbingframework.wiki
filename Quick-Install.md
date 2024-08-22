@@ -46,6 +46,7 @@ We use AWS to streamline development backend deployment. This setup is for devel
 ## 4. Register Your AWS Account ID
 
 _We use your AWS ID to ensure the correct installation and track registrations. Your ID is stored securely and not shared._
+[Register here](https://gpf-public.s3.us-west-2.amazonaws.com/registration_form.html)
 
 ## 5. Configure Unity for Remote Mode
 
