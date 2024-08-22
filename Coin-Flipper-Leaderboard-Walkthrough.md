@@ -1,11 +1,3 @@
----
-title: "Coin Flipper Walkthrough"
----
-
-import Video from "../../components/Video";
-import DownloadPrjBtn from "../../components/DownloadPrjBtn";
-import PlayDemoBtn from "../../components/PlayDemoBtn";
-
 `Coin Flipper` is a single-player demonstration where the player's longest streak of flipping 'heads' is sent up to the leaderboard. This article documents the engineering behind `Coin Flipper`.
 
 <center>
