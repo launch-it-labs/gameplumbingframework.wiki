@@ -69,4 +69,4 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 - **Monitor AWS**: Check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
 - **Reset Remote State**: Use `GPF -> Settings -> Stack Manager`.
 
-## 8. [Follow Our Coin flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough)
+## 8. [Follow Our Coin Flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough)
