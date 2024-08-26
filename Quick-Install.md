@@ -50,7 +50,7 @@ _We use your AWS ID to ensure the correct installation and track registrations. 
 
 ## 5. Configure Unity for Remote Mode
 
-In Unity, navigate to `GPF -> Stack Manager`, select the AWS Profile, and enter your API Key.
+In Unity, navigate to `GPF -> Stack Manager`, select the AWS Profile you setup (gpf_cli), and enter your API Key.
 
 ## 6. Deploy It!
 
