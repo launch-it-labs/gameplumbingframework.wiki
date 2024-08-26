@@ -4,7 +4,10 @@
 
 *Tested with Unity 2022.3.34f1*
 
-- **Download and Setup**: [Download the Coin Flipper Unity project](https://downloads.gameplumbers.com/Coin.zip), unzip it, and open in Unity.
+- **Download and Setup**: 
+1. Create a new Unity Project
+2. Add the folder "ServerObjects" under Assets
+3. Download and double click the GPF Starter Package to install it.  Install all components. ](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
 - **Configure Backend**: Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
 - **Run Tests**: Open the Test Runner via `Window > General > Test Runner`, right-click, and run all tests.
 
