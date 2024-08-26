@@ -1,10 +1,4 @@
----
-title: "Hello World Tutorial: part 4 - Manual Testing"
----
-
-import Video from "../../components/Video";
-
-Now that we have `HelloWorld` coded up, let's test it against the `Simulated Backend` as well as the `Cloud Backaned`.
+Now that we have `HelloWorld` coded up, let's test it against the `Simulated Backend` as well as the `Cloud Backend`.
 
 <center>
 <Video videoTitle="HelloWorldTut3" youtubeID="kQSj5DTrT6A" />
