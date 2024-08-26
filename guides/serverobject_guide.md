@@ -1,9 +1,3 @@
----
-title: "Guide to ServerObjects"
----
-
-import Video from "../../components/Video";
-
 In GPF, objects responsible for game-state are called `ServerObjects`. Although we provide many examples of `ServerObjects` (SOs), the strength of GPF is you get to design and build your own so you never find yourself held hostage to a third party's assumptions about how your game should work.
 
 <center>
