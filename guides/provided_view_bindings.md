@@ -1,9 +1,3 @@
----
-title: "Guide to Provided ViewBindings"
----
-
-import Video from "../../components/Video";
-
 `ViewBindings` are UI components you can add to game objects on the `Hierarchy`. Every `ViewBinding` has a `variable` field on the `Inspector` panel that allows you to bind into any variable managed by the `DataStore`.
 
 `ViewBindings` are responsible for updating UI automatically when the `variable` value changes. With the exception of `ListVB` all of the other `ViewBindings` expect `variable` to be cast-able to string.
