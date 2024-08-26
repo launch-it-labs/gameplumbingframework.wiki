@@ -27,7 +27,7 @@
 [Security](https://github.com/launch-it-labs/gameplumbingframework/wiki/security)
 
 ## Demo Walkthroughs
-[Leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/leaderboard_walkthrough)
+[Coin Flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough)
 
 [Matchmaker](https://github.com/launch-it-labs/gameplumbingframework/wiki/matchmaker_walkthrough)
 
