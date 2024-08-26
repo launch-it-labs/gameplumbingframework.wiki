@@ -1,9 +1,3 @@
----
-title: "Hello World Tutorial: part 1 - Implementing ServerObjects"
----
-
-import Video from "../../components/Video";
-
 In this tutorial, we will create a `ServerObject` (or SO for short) called `HelloSO` whose state is simply a string field called `greeting`. The client will send a message with the word "World" up to `HelloSO`, and as a result our UI will automatically update to say "Hello World".
 
 <center>
