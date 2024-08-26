@@ -1,9 +1,3 @@
----
-title: "Hello World Tutorial: part 3 - Hooking Up UI"
----
-
-import Video from "../../components/Video";
-
 Now that our SO works, the next step is to hook it up to UI.
 
 <center>
