@@ -1,7 +1,3 @@
----
-title: "Downloads"
----
-
 | Title / Play Link                                                                                  | Description                                                                                                                                                                                                                                                         | Source Download Link                                                                                             | Source Download Type |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Game Plumbing Framework Starter Package                                                            | The `HelloWorld` project along with the framework as a package. For just the framework, simply delete these files from the Asset folder: <br/>`ServerObjects\HelloSO.cs`<br/>`Editor\HelloWorldTest.cs`<br/>`Scenes\HelloWorld.unity`<br/>`HelloWorldController.cs` | [Game Plumbing Framework Starter Package](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage) | Package              |
