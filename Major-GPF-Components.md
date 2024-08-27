@@ -1,7 +1,7 @@
 GPF has five major components: `ServerObjects`, `Syncer`, `DataStore`, `View Bindings`, and `Controllers`. This article break those components down and illustrates how they are connected.
 
 
-Click the image below to watch the ServerObject primer video on YouTube.
+_Click the image below to watch the ServerObject primer video on YouTube._
 
 [![Server Development Video](https://img.youtube.com/vi/a0JAHUnTon4/0.jpg)](https://www.youtube.com/watch?v=a0JAHUnTon4)
 
