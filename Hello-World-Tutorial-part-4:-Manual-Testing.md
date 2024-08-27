@@ -7,9 +7,7 @@ _Click the image below to watch the HelloWorld tutorial part 4, Manual Testing v
 
 Goto `GPF -> Settings` and set the backend to `Simulated`. While you are on the settings page, take note of the `(sim cloud) Account` settings:
 
-<center>
-  <img src="/images/local_account.png" />
-</center>
+![Local Account](https://docs.gameplumbers.com/images/local_account.png)
 
 A `Profile` holds the state of all of the SOs. When you enable `New Profile`, each SO will start off as new. If you enable saving progress, the progress of the SOs are saved to the profile. You can load profiles based on the name.
 
