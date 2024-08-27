@@ -1,9 +1,3 @@
----
-title: "Guide to Content Pipeline"
----
-
-import Video from "../../components/Video";
-
 Often games engage players with new content in a way that does not require new features to be created. Games usually do this by giving game designers an easy interface with which they create content (e.g. like google spreadsheets). The content is then exported and usually loaded at run-time. Because of the dynamic nature of all of this, bad data inputted into the content creation tool is often the cause of bugs. Sometimes one off validations are added to the content creation tool to mitigate this, but because this is also a time-consuming process and most teams don't add nearly enough validations.
 
 The GPF has three significant advantages over the vast majority of content systems:
