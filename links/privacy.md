@@ -1,8 +1,4 @@
----
-title: "Privacy Policy"
----
-
-Launch It Labs Privacy Policy
+# <center>Launch It Labs Privacy Policy</center>
 
 This Privacy Policy describes how your personal information is collected, used, and shared when you visit or make a purchase from https://gameplumbers.com/ (the "Site").
 
