@@ -123,7 +123,7 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 
 6.Add a button to the scene under Canvas and hook it up to the `SendName` function within `HelloController`.
 
-![What's your name](https://docs.gameplumbers.com/images/twhats-your-name.png)
+![What's your name](https://docs.gameplumbers.com/images/whats-your-name.png)
 
 7.Play it again, and you should see the "What's your name?" text switch to "Hello World" when the button is pressed. You can also open the `DataStore Explorer` and observe the same change there.
 
