@@ -5,6 +5,9 @@ _Click the image below to watch the ServerObject primer video on YouTube._
 
 [![Server Development Video](https://img.youtube.com/vi/a0JAHUnTon4/0.jpg)](https://www.youtube.com/watch?v=a0JAHUnTon4)
 
+Below is a diagram with GPF's major components and a table describing those components.
+![GPF Major Components](https://docs.gameplumbers.com/images/components.png)
+
 
 | Component                                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                       | Status                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
