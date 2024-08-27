@@ -1,16 +1,7 @@
----
-title: "Matchmaker Walkthrough"
----
-
-import Video from "../../components/Video";
-import DownloadPrjBtn from "../../components/DownloadPrjBtn";
-import PlayDemoBtn from "../../components/PlayDemoBtn";
-
 This article documents the code that runs the `Matchmaker` project demonstrating how to create a matchmaker and Rock-Paper-Scissors match using `GPF`.
 
-<center>
-<Video videoTitle="MatchmakerWalkthrough" youtubeID="4oxq-S-HSt0" />
-</center>
+_Click the image below to watch the Rock Paper Scissors with Matchmaker tutorial video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/4oxq-S-HSt0/0.jpg)](https://www.youtube.com/watch?v=4oxq-S-HSt0)
 
 <PlayDemoBtn name = "Match"/>
 <br />
@@ -127,9 +118,9 @@ If you turn on the inspector panel, you will notice that the `Canvas.GameStates 
 
 This video demonstrates how `SelectChildVB` is used to display states and state transitions:
 
-<center>
-<Video videoTitle="SelectChildVB" youtubeID="H6fzEYycHzA" />
-</center>
+_Click the image below to watch the SelectChildVB tutorial video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/H6fzEYycHzA/0.jpg)](https://www.youtube.com/watch?v=H6fzEYycHzA)
+
 
 You will also notice components have events that reference `MatchController` functions for example:
 
