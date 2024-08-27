@@ -127,8 +127,6 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 
 7.Play it again, and you should see the "What's your name?" text switch to "Hello World" when the button is pressed. You can also open the `DataStore Explorer` and observe the same change there.
 
-<center>
-  <img src="/images/hello-world-final.png" />
-</center>
+![Hello World Final](https://docs.gameplumbers.com/images/hello-world-final.png)
 
 <center><h2>Congratulations! You are syncing data from a remote computer all the way into your UI.</h2></center>
