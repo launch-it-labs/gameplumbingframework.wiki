@@ -1,13 +1,6 @@
----
-title: "Guide to Hooking Up UI"
----
-
 GPF allows you to hook SO fields up to UI directly, through an autocomplete interface within the Inspector panel. For a step by step walkthrough of how to hook up UI check out [the UI portion of our Hello World Tutorial.](https://docs.gameplumbers.com/hello_world/part3)
 
-<center>
-  <img src="/images/text_view_sq.png" />
-</center>
-
+![Text View](https://docs.gameplumbers.com/images/text_view_sq.png)
 ### [DataStorePath]
 
 You need to use the `[DataStorePath]` and `[Syncable]` attributes on SOs that have fields that you want to bind to UI. For example:
@@ -43,22 +36,18 @@ This gives us the ability to reference the player object using "player" in UI el
 With the SO and DataStore setup, we can add a `ViewBinding` to a `GameObject` in our scene.
 First, create Unity Canvas Text object with `GameObject->UI->Text`.
 
-<center>
-  <img src="/images/create_text_display.png" />
-</center>
+![Create Text Display](https://docs.gameplumbers.com/images/create_text_display.png)
 
 Add a `Text VB` component to the object.
 
-<center>
-  <img src="/images/add_text_vb.png" />
-</center>
+![Add Text VB](https://docs.gameplumbers.com/images/add_text_vb.png)
+
 
 Select the `Variable` field of the `Text VB` component and you will see the auto complete menu open.
 Type in, or select "player.currentStreak"
 
-<center>
-  <img src="/images/text_view_sq.png" />
-</center>
+![Text View](https://docs.gameplumbers.com/images/text_view_sq.png)
+
 
 The Text component will now display the value in "player.currentStreak".
 `ViewBindings` are extremely powerful tools to create glitch-free reusable UI elements. The next section breaks down each GPF provided `ViewBinding` and explains how to use it.
