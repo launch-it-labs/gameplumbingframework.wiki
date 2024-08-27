@@ -1,16 +1,7 @@
----
-title: "Hello Content Walkthrough"
----
-
-import Video from "../../components/Video";
-import DownloadPrjBtn from "../../components/DownloadPrjBtn";
-import PlayDemoBtn from "../../components/PlayDemoBtn";
-
 This article documents the code that runs the `Hello Content` project which illustrates the GPF's content pipeline.
 
-<center>
-<Video videoTitle="HelloContentWalkthrough" youtubeID="oPSLufB5s7E" />
-</center>
+_Click the image below to watch the ServerObject primer video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/oPSLufB5s7E/0.jpg)](https://www.youtube.com/watch?v=oPSLufB5s7E)
 
 <PlayDemoBtn name = "HelloContent"/>
 <br />
