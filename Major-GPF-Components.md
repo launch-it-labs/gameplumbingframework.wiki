@@ -1,9 +1,3 @@
----
-title: "Major Components"
----
-
-import Video from "../components/Video";
-
 GPF has five major components: `ServerObjects`, `Syncer`, `DataStore`, `View Bindings`, and `Controllers`. This article break those components down and illustrates how they are connected.
 
 <center>
