@@ -1,8 +1,8 @@
 Now that our SO works, the next step is to hook it up to UI.
 
-<center>
-<Video videoTitle="HelloWorldTut3" youtubeID="6vubN8K97sA" />
-</center>
+_Click the image below to watch the Helloworld part 3video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/6vubN8K97sA/0.jpg)](https://www.youtube.com/watch?v=6vubN8K97sA)
+
 
 ### Adding a controller
 
@@ -105,10 +105,7 @@ This will tell `Syncer` where to put the SO's values within the datastore, and s
 ### View game state with DataStore Explorer
 
 `DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app by clicking on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
-
-<center>
-  <img src="/images/hello-world-dataexplorer.png" />
-</center>
+![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
 
 ### Adding UI to the Scene
 
@@ -120,17 +117,13 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 
 4.Set `variable` to `sync.hello.greeting` (this refers to the datastore attribute we put on HelloSO).
 
-<center>
-  <img src="/images/text_view_sq.png" />
-</center>
+![Text View](https://docs.gameplumbers.com/images/text_view_sq.png)
 
 5.Play the scene, you should see the text "What's your name?" in the Editor window because this is the default text in the SO.
 
 6.Add a button to the scene under Canvas and hook it up to the `SendName` function within `HelloController`.
 
-<center>
-  <img src="/images/whats-your-name.png" />
-</center>
+![What's your name](https://docs.gameplumbers.com/images/twhats-your-name.png)
 
 7.Play it again, and you should see the "What's your name?" text switch to "Hello World" when the button is pressed. You can also open the `DataStore Explorer` and observe the same change there.
 
