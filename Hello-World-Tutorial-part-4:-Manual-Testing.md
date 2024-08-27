@@ -1,9 +1,7 @@
 Now that we have `HelloWorld` coded up, let's test it against the `Simulated Backend` as well as the `Cloud Backend`.
 
-<center>
-<Video videoTitle="HelloWorldTut3" youtubeID="kQSj5DTrT6A" />
-</center>
-
+_Click the image below to watch the HelloWorld tutorial part 4, Manual Testing video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/kQSj5DTrT6A/0.jpg)](https://www.youtube.com/watch?v=kQSj5DTrT6A)
 
 ### Manual Testing with Simulated Backend
 
