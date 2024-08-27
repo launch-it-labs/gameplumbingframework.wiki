@@ -1,7 +1,3 @@
----
-title: "DataStore Code Doc"
----
-
 The `DataStore` allows for reliable and consistent access to app state by UI elements. It is designed to make UI implementation easy and reliable. It decouples the the UI from the code, and allows data to be accessed with a simple path. GPF automatically stores `ServerObjects` state and static data inside the `DataStore`. Additional app state can be stored in the `DataStore` to take advantage of all the benefits the `DataStore` can provide.
 
 Key Features:
@@ -189,7 +185,7 @@ Reset variable value and mark for deletion. The variable will be completely remo
 
 `DeleteTree`
 
-Recursiveley reset and mark all variables under that path for deletion. The variables will be completely removed once all the listeners have unsubscribed
+Recursively reset and mark all variables under that path for deletion. The variables will be completely removed once all the listeners have unsubscribed
 
 ```csharp
   public void DeleteTree(string key)
