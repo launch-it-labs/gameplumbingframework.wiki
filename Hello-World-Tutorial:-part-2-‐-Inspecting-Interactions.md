@@ -1,23 +1,12 @@
----
-title: "Hello World Tutorial: part 2 - Inspecting Interactions"
-embeddedImages:
-  - ../images/settings_debug.png
-  - ../images/hello_world_sequence.png
----
-
-import Video from "../../components/Video";
-
 Using the `Diagram trace tool`, you can actually look at the messages past between the SOs. This is very helpful when debugging more complicated SO interactions.
 
-<center>
-<Video videoTitle="HelloWorldTut2" youtubeID="q4zsm3sVu4U" />
-</center>
+_Click the image below to watch the Hello World part 2, Inspecting Interactions video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/q4zsm3sVu4U/0.jpg)](https://www.youtube.com/watch?v=q4zsm3sVu4U)
 
 ### Inspecting Interactions on `Simulated` Backend
 
 1.To create the traces, you will need to set Syncer Debug level to `Debug` from the Unity Tool bar `GPF -> Settings`, also make sure `Backend Type` is set to `Simulated`.
-
-  <center><img src ="/images/settings_debug.png" alt="Settings" style="zoom:75%; " /></center>
+![Settings](https://docs.gameplumbers.com/images/settings_debug.png)
 
 2.Next run `HelloWorldTest` from `Test Runner`.
 
