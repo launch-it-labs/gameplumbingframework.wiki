@@ -2,6 +2,6 @@
 
 Upon registration, you will receive an invitation to our Discord group where our team will answer any questions you have.
 
-[Get Started Now](/quick_start)
+[Get Started Now](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install)
 
-You can also [book some time to talk]("https://calendly.com/gameplumbing/your-game-on-gpf") or email us with questions at <letstalk@gameplumbers.com> .
+You can also email us with questions at <letstalk@gameplumbers.com> .
