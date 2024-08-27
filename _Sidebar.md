@@ -43,8 +43,6 @@
 
 [Contact](https://github.com/launch-it-labs/gameplumbingframework/wiki/contact)
 
-[Terms & Conditions](https://github.com/launch-it-labs/gameplumbingframework/wiki/terms-and-conditions)
-
 [Privacy Policy](https://github.com/launch-it-labs/gameplumbingframework/wiki/privacy)
 
 [License](https://github.com/launch-it-labs/gameplumbingframework/wiki/license)
