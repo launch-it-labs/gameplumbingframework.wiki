@@ -133,4 +133,5 @@ You will also notice components have events that reference `MatchController` fun
 | Canvas.GameStates.GAME_WON.LeaveButton       | Leave                                   |
 | Canvas.GameStates.GAME_LOST.LeaveButton      | Leave                                   |
 
-[Check out our Hello Content walkthrough to learn how to build a and integrate with a content pipeline](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
+### Congratulations for completing the Matchmaker Walkthrough.
+[Now check out our Hello Content walkthrough to learn how to build a and integrate with a content pipeline](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
