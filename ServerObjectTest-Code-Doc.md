@@ -1,7 +1,3 @@
----
-title: "ServerObjectTest Code Doc"
----
-
 `ServerObjectTest`
 
 Provides a context to run unit tests that:
