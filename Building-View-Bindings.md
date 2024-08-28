@@ -75,3 +75,5 @@ public class LeaderboardVB : MonoBehaviour, IPropReceiver
     }
 }
 ```
+
+[Now learn how to integrate content pipelines here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Content-Pipeline-Guide)
