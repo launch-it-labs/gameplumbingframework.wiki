@@ -102,3 +102,5 @@ You will also notice components have events that reference HelloContentControlle
 | -------------------------------------- | --------------------------------------- |
 | Canvas.CharSelect.CharacterList.Button | SelectCharacter(string id)              |
 | Canvas.Header.LangList.Button          | SetLanguage(string lang)                |
+
+[Learn more about how to integrate content pipelines here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Content-Pipeline-Guide)
