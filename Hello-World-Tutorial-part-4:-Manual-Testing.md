@@ -29,8 +29,9 @@ Take some time to test manually in `Simulated` mode. Play with the settings to g
 
 ### Data Explorer
 
-Whether you are testing against the cloud backend or a simulated one, if you see a bug, you shouldturn `Data Explorer`  (`GPF -> Data Explorer`) to determine if bugs are in the server object layer, or in the way the view was hooked up.
+Whether you are testing against the cloud backend or a simulated one, if you see a bug, you should turn `Data Explorer`  (`GPF -> Data Explorer`) to determine if bugs are in the server object layer, or in the way the view was hooked up.
 
 <center><h2>Congratulations! Now you know the basics of GPF!</h2></center>
 
-[Check out our Coin Flipper walkthrough to learn how to build a and integrate with a leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/)
+[Check out our Coin Flipper walkthrough to learn how to build a and integrate with a leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) OR [Learn all about ServerObjects by reading through the guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
+
