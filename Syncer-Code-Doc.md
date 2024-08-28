@@ -1,7 +1,3 @@
----
-title: "Syncer Code Doc"
----
-
 `Syncer` enables syncing to SOs as well as sending messages to them.
 
 `Syncer` objects are generally created within a controller or a test script. You will create a single `Syncer` in your `AppController`, however you can create multiple `Syncer` objects in tests to simulate interactions between players.
