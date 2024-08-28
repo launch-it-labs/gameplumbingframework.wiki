@@ -1,8 +1,7 @@
 `Coin Flipper` is a single-player demonstration where the player's longest streak of flipping 'heads' is sent up to the leaderboard. This article documents the engineering behind `Coin Flipper`.
 
-<center>
-<Video videoTitle="LeaderboardWalkthrough" youtubeID="RKr5NuMiBSs" />
-</center>
+_Click the image below to watch the Coin Flipper with Leaderboard tutorial video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/RKr5NuMiBSs/0.jpg)](https://www.youtube.com/watch?v=RKr5NuMiBSs)
 
 <PlayDemoBtn name = "Coin"/>
 <br />
@@ -75,13 +74,10 @@ Open the Heirarchy for the `Coin` scene in the `Assets/` folder and notice the `
 
 ### Let's look at ViewBindings on the the Hierarchy
 
-<center>
-<Video videoTitle="leaderboardUIFromWalkthrough" youtubeID="XzPUo1-S0mc" />
-</center>
+_Click the image below to watch the Leaderboard UI tutorial video on YouTube._
+[![Server Development Video](https://img.youtube.com/vi/XzPUo1-S0mc/0.jpg)](https://www.youtube.com/watch?v=XzPUo1-S0mc)
 
-<center>
-  <img src="/images/coin_scene_hierarchy.png" />
-</center>
+![Coin Scene Hierarchy](https://docs.gameplumbers.com/images/coin_scene_hierarchy.png)
 
 If you turn on the inspector panel, you will notice some `GameObjects` have `ViewBindings`:
 
