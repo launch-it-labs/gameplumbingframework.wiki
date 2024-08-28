@@ -1,8 +1,7 @@
 In GPF, objects responsible for game-state are called `ServerObjects`. Although we provide many examples of `ServerObjects` (SOs), the strength of GPF is you get to design and build your own so you never find yourself held hostage to a third party's assumptions about how your game should work.
 
-<center>
-<Video videoTitle="serverobjectguide" youtubeID="61h-qyAyz08" />
-</center>
+_Click the image below to watch the ServerObject Guide video on YouTube._
+[![Server Object Guide](https://img.youtube.com/vi/61h-qyAyz08/0.jpg)](https://www.youtube.com/watch?v=61h-qyAyz08)
 
 ### Examples
 
