@@ -1,7 +1,3 @@
----
-title: "Guide to Security"
----
-
 ### [FromClient]
 
 By default, `ServerObject Handlers` will not receive messages from Clients (so they can’t be hijacked). To allow a `Handler` to receive messages from the Client apply the `[FromClient]` attribute to that handler. Sanitize all input from clients. If all messages from `[FromClient]` handlers are properly sanitized, you can trust any other messages from other SO's.
