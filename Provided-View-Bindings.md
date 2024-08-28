@@ -87,3 +87,5 @@ We have also included a couple of other view components you can attach to `MonoB
 | --------------- | --------------------------------------------------------------------------------------------- |
 | SafeArea        | Provides notch support.                                                                       |
 | FlexableElement | Provides different anchors for portrait and landscape, allowing seamless editing in UI editor |
+
+[Now learn how to create your own view bindings here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Building-View-Bindings/)
