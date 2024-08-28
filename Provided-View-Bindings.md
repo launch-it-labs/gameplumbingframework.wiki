@@ -57,23 +57,15 @@ Displays a list of objects. Maps properties of each item in list to a UI instanc
 
 ### Examples
 
-This video demonstrates how `TextVB`, `AnimationVB` and `TextInputVB` are used to create our `Single-Player / Leaderboard` Demo Scene:
+_Click the image below to watch a demonstration of how `TextVB`, `AnimationVB` and `TextInputVB` are used to create our `CoinFlipper / Leaderboard` Demo Scene._
 
-<center>
-<Video videoTitle="leaderboardUI" youtubeID="XzPUo1-S0mc" />
-</center>
+[![CoinFlipper UI](https://img.youtube.com/vi/XzPUo1-S0mc/0.jpg)](https://www.youtube.com/watch?v=XzPUo1-S0mc)
 
-This video demonstrates how `ListVB`, `ImageVB`, and `SelectChildVB` are used to create our `Hello Content` Demo Scene:
+_Click the image below to watch a demonstration of how `ListVB`, `ImageVB`, and `SelectChildVB` are used to create our `Hello Content` Demo Scene._
+[![hello Content UI](https://img.youtube.com/vi/UclNLCdEd90/0.jpg)](https://www.youtube.com/watch?v=UclNLCdEd90)
 
-<center>
-<Video videoTitle="hellocontentUI" youtubeID="UclNLCdEd90" />
-</center>
-
-This video provides a demonstration of how `SelectChildVB` manages the states and state transitions for our `Matchmaker` Demo:
-
-<center>
-<Video videoTitle="SelectChildVB" youtubeID="H6fzEYycHzA" />
-</center>
+_Click the image below to watch a demonstration of how `SelectChildVB` manages the states and state transitions for our `Matchmaker` Demo._
+[![SelectChildVB](https://img.youtube.com/vi/H6fzEYycHzA/0.jpg)](https://www.youtube.com/watch?v=H6fzEYycHzA)
 
 ### PropMapper
 
