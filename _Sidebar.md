@@ -1,48 +1,34 @@
-[Quick Install](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install)
+[Quick Install](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install/)
 
-[Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/components)
+[Major GPF Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
 
 # Hello World Tutorial
-[1 - ServerObjects](https://github.com/launch-it-labs/gameplumbingframework/wiki/part1)
-
-[2 - Hooking Up UI](https://github.com/launch-it-labs/gameplumbingframework/wiki/part3)
-
-[3 - Testing](https://github.com/launch-it-labs/gameplumbingframework/wiki/part4)
+[1 - Implementing ServerObjects](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
+[2 - Inspecting Interactions](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-2:-Inspecting-Interactions/)
+[3 - Hooking up UI](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-3:-Hooking-up-UI/)
+[4 - Manual Testing](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-4:-Manual-Testing/)
 
 # Guides
-[ServerObjects](https://github.com/launch-it-labs/gameplumbingframework/wiki/serverobject_guide)
-
-[Hooking Up UI](https://github.com/launch-it-labs/gameplumbingframework/wiki/hooking_up_ui)
-
-[Provided ViewBindings](https://github.com/launch-it-labs/gameplumbingframework/wiki/provided_view_bindings)
-
-[Building ViewBindings](https://github.com/launch-it-labs/gameplumbingframework/wiki/building_view_bindings)
-
-[Content Pipeline](https://github.com/launch-it-labs/gameplumbingframework/wiki/contact)
-
-[Feature Tasking](https://github.com/launch-it-labs/gameplumbingframework/wiki/workflow)
-
-[Security](https://github.com/launch-it-labs/gameplumbingframework/wiki/security)
+[Serverobject Guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
+[Guide to Hooking Up UI](https://github.com/launch-it-labs/gameplumbingframework/wiki/Guide-to-Hooking-Up-UI/)
+[Provided View Bindings](https://github.com/launch-it-labs/gameplumbingframework/wiki/Provided-View-Bindings/)
+[Building View Bindings](https://github.com/launch-it-labs/gameplumbingframework/wiki/Building-View-Bindings/)
+[Content Pipeline Guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Content-Pipeline-Guide/)
+[Guide to Feature Tasking](https://github.com/launch-it-labs/gameplumbingframework/wiki/Guide-to-Feature-Tasking/)
+[Guide to Security](https://github.com/launch-it-labs/gameplumbingframework/wiki/Guide-to-Security/)
+[Deploy Configurations](https://github.com/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations/)
 
 # Demo Walkthroughs
-[Coin Flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough)
-
-[Matchmaker](https://github.com/launch-it-labs/gameplumbingframework/wiki/matchmaker_walkthrough)
-
-[Content Pipeline](https://github.com/launch-it-labs/gameplumbingframework/wiki/hello_content_walkthrough)
+[Coin Flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/)
+[Rock Paper Scissors with Matchmaker Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
+[Hello Content Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
 
 # Code Docs
-[Syncer](https://github.com/launch-it-labs/gameplumbingframework/wiki/syncer)
-
-[DataStore](https://github.com/launch-it-labs/gameplumbingframework/wiki/data_store)
-
-[ServerObjectTest](https://github.com/launch-it-labs/gameplumbingframework/wiki/server_object_test)
+[Syncer Code Doc](https://github.com/launch-it-labs/gameplumbingframework/wiki/Syncer-Code-Doc/)
+[DataStore Code Doc](https://github.com/launch-it-labs/gameplumbingframework/wiki/DataStore-Code-Doc/)
+[ServerObjectTest Code Doc](https://github.com/launch-it-labs/gameplumbingframework/wiki/ServerObjectTest-Code-Doc/)
 
 # Links
-[Project Downloads](https://github.com/launch-it-labs/gameplumbingframework/wiki/downloads)
-
-[Contact](https://github.com/launch-it-labs/gameplumbingframework/wiki/contact)
-
-[Privacy Policy](https://github.com/launch-it-labs/gameplumbingframework/wiki/privacy)
-
-[License](https://github.com/launch-it-labs/gameplumbingframework/wiki/license)
+[Project Downloads](https://github.com/launch-it-labs/gameplumbingframework/wiki/Downloads/)
+[Contact](https://github.com/launch-it-labs/gameplumbingframework/wiki/Contact/)
+[License](https://github.com/launch-it-labs/gameplumbingframework/wiki/License/)
