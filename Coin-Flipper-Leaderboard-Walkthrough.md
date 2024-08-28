@@ -98,3 +98,5 @@ You will also notice components have events that reference CoinController functi
 | ------------------------- | --------------------------------------- |
 | Canvas.UsernameInputField | SetUsername                             |
 | Canvas.Flip               | Flip                                    |
+
+[Check out our Rock Paper Scissors walkthrough to learn how to build a and integrate with a matchmaker and multiple players](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
