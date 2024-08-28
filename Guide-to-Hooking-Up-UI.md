@@ -51,3 +51,5 @@ Type in, or select "player.currentStreak"
 
 The Text component will now display the value in "player.currentStreak".
 `ViewBindings` are extremely powerful tools to create glitch-free reusable UI elements. The next section breaks down each GPF provided `ViewBinding` and explains how to use it.
+
+[Now learn about the view bindings that come with GPF here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Provided-View-Bindings/)
