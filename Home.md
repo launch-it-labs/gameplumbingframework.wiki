@@ -1,5 +1,4 @@
 # Welcome to the Game Plumbing Framework Wiki!
-
 [Quick Install](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install/)
 
 [Major GPF Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
@@ -31,12 +30,11 @@
 [Deploy Configurations](https://github.com/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations/)
 
 # Demo Walkthroughs
-[Coin Flipper/Leaderboard Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/)
+[Coin Flipper w/Leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/)
 
-[Rock Paper Scissors with Matchmaker Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-
-Matchmaker-Walkthrough/)
+[Rock Paper Scissors w/Matchmaker](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
 
-[Hello Content Walkthrough](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
+[Hello Content](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
 
 # Code Docs
 [Syncer Code Doc](https://github.com/launch-it-labs/gameplumbingframework/wiki/Syncer-Code-Doc/)
