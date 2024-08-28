@@ -31,8 +31,7 @@
 # Demo Walkthroughs
 [Coin Flipper w/Leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/)
 
-[Rock Paper Scissors](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-
-Matchmaker-Walkthrough/)
+[Rock Paper Scissors w/Matchmaker](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
 
 [Hello Content](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
 
