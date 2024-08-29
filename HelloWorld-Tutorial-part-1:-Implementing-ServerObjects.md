@@ -5,18 +5,10 @@ _Click the image below to watch the Hello World part 1 video on YouTube._
 
 ### Getting Started
 
-If you haven't done so yet, go through the steps on the [Quickstart](/quick_start) page to get Game Plumbing Framework.
-
-The starter package that you imported comes with the HelloWorld project featured in this tutorial. To start from scratch by delete these folders from your `Assets\GamePlumbing\` folder:
-
-- `ServerObjects`
-- `Example`
-
-### Setup the ServerObjects folder
-
-1.Create a `ServerObjects` folder in your Assets folder from the `Project` window.<br/>
-
-2.Navigate to `Edit->Project Settings->Game Plumbing Framework` and set `Project Path` to `Assets\ServerObjects` using the file browser.<br/>
+1. Create a new Unity Project
+2. Add the folder "ServerObjects" under Assets
+3. Download and double click the GPF Starter Package and install all components.](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
+4. Navigate to `Edit->Project Settings->Game Plumbing Framework` and set `Project Path` to `Assets\ServerObjects` using the file browser.<br/>
 
 ### Write SO
 
@@ -87,10 +79,10 @@ namespace HelloWorldTests
 ### Developing HelloSO
 
 To run the test:
-
-1.Open Test Runner in the Unity Editor by clicking on `Window-> General -> TestRunner`.<br/>
-2.Right Click on `HelloWorldTest`inside of Test Runner and select `Run`.<br/>
-3.Observe that the test fails with the message.
+1. Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
+2.Open Test Runner in the Unity Editor by clicking on `Window> General  > TestRunner`.
+3.Right Click on `HelloWorldTest`inside of Test Runner and select `Run`.<br/>
+4.Observe that the test fails with the message.
 
 ```
 System.Exception : You need to register type ServerObjects.HelloSO with the [Register()] attribute
@@ -198,6 +190,9 @@ namespace HelloWorld.SOs
 ```
 
 Run the test again and it should turn green.
+
+### Now you will need to follow these instructions to make sure we can deploy to a remote server. 
+[Connecting to a remote server.](https://github.com/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
 ### Deploy SO
 
