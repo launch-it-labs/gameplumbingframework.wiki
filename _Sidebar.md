@@ -1,7 +1,3 @@
-[Quick Install](https://github.com/launch-it-labs/gameplumbingframework/wiki/Quick-Install/)
-
-[Major GPF Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
-
 # Hello World Tutorial
 [1 - Implementing ServerObjects](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
 
@@ -12,6 +8,10 @@
 [4 - Manual Testing](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-4:-Manual-Testing/)
 
 # Guides
+[Install Remote Server](https://github.com/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
+
+[Major GPF Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
+
 [Serverobject Guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
 
 [Guide to Hooking Up UI](https://github.com/launch-it-labs/gameplumbingframework/wiki/Guide-to-Hooking-Up-UI/)
