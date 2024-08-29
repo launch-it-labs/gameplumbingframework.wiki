@@ -124,3 +124,4 @@ Using encrypted IDs, Client's are prevented from accessing an SO (either syncing
 
 While EncryptedIDs provide an out of the box minimal layer of security, it is highly recommended that you leverage GPF's OAuth integration.
 
+[Now check out our Rock Paper Scissors walkthrough to learn how to build a and integrate with a matchmaker and multiple players](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
