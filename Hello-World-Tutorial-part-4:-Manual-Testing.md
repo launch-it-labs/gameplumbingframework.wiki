@@ -33,5 +33,5 @@ Whether you are testing against the cloud backend or a simulated one, if you see
 
 <center><h2>Congratulations! Now you know the basics of GPF!</h2></center>
 
-[Check out our Coin Flipper walkthrough to learn how to build a and integrate with a leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) OR [Learn all about ServerObjects by reading through the guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
+[Learn all about ServerObjects by reading through the guide](https://github.com/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
 
