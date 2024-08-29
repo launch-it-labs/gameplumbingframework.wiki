@@ -3,9 +3,7 @@
 _Click the image below to watch the Coin Flipper with Leaderboard tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/RKr5NuMiBSs/0.jpg)](https://www.youtube.com/watch?v=RKr5NuMiBSs)
 
-<PlayDemoBtn name = "Coin"/>
-<br />
-<DownloadPrjBtn name = "Coin"/>
+[Download Coin Flipper Project](https://downloads.gameplumbers.com/Coin.zip)       
 
 ### Run the Tests locally
 
