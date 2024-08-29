@@ -197,4 +197,4 @@ GPF also makes developing SOs easy in a number of ways:
 
 Finally, GPF handles deployment for you by including a stack management panel from inside of Unity.  Developers can easily spin up a stack for their branch and test multiplayer functionality with others.
 
-[Now Get Started with the Hello World Tutorial part 1. ServerObjects](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
+[Get Started Now!](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
