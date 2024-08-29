@@ -1,15 +1,10 @@
-# <center>Install GPF in 10 Minutes</center>
+# <center>Connect to GPF Remote Server in 10 Minutes</center>
 
-## 1. Run Tests Locally
-
-*Tested with Unity 2022.3.34f1*
-
+## 1. If you have not installed the GPF package, install it.
 - **Download and Setup**: 
 1. Create a new Unity Project
 2. Add the folder "ServerObjects" under Assets
 3. Download and double click the GPF Starter Package to install it.  Install all components. ](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
-- **Configure Backend**: Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
-- **Run Tests**: Open the Test Runner via `Window > General > Test Runner`, right-click, and run all tests.
 
 ## 2. Install Required Tools
 
