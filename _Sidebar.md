@@ -8,7 +8,7 @@
 [4 - Manual Testing](https://github.com/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-4:-Manual-Testing/)
 
 # Guides
-[Install Remote Server](https://github.com/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
+[Connecting with Remote Server](https://github.com/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
 [Major GPF Components](https://github.com/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
 
