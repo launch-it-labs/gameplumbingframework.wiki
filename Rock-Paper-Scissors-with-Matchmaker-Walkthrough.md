@@ -3,9 +3,7 @@ This article documents the code that runs the `Matchmaker` project demonstrating
 _Click the image below to watch the Rock Paper Scissors with Matchmaker tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/4oxq-S-HSt0/0.jpg)](https://www.youtube.com/watch?v=4oxq-S-HSt0)
 
-<PlayDemoBtn name = "Match"/>
-<br />
-<DownloadPrjBtn name = "Matchmaker"/>
+[Download Matchmaker Project](https://downloads.gameplumbers.com/Matchmaker.zip)  
 
 ### Run the Tests locally
 
