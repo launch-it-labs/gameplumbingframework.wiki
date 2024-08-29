@@ -1,5 +1,4 @@
 # Welcome to the Game Plumbing Framework Wiki!
-# Game Plumbing Framework (GPF)
 
 **Game Plumbing Framework (GPF)** is a server-authoritative framework for building games and high-performance, real-time applications in C#. It empowers developers with a backend infrastructure and a reactive user interface, allowing them to focus on game logic by inheriting the infrastructure. We call this coding style **"infraless."** 
 
