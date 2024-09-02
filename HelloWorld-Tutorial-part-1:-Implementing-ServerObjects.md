@@ -22,8 +22,6 @@ namespace HelloWorld.SOs
     using GPF.ServerObjects;
 
     [DataStorePath("sync.hellos")]
-    [Syncable]
-    [Register("hello")]
     public class HelloSO : ServerObject
     {
         public string greeting = "What's your name?";
@@ -33,7 +31,6 @@ namespace HelloWorld.SOs
             public string name;
         }
 
-        [FromClient]
         private void Handler(MyNameIs message)
         {
             this.greeting = "Hello " + message.name;
