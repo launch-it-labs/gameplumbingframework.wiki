@@ -33,7 +33,7 @@ namespace HelloWorld.SOs
 
         private void Handler(MyNameIs message)
         {
-            this.greeting = "Hello " + message.name;
+          
         }
 
         public override string ToString()
@@ -114,12 +114,14 @@ namespace HelloWorldTests
 
 ```
 
+We've now used Unity's `Test Runner` to setup the two types of tests that GPF supports.   A unit Test is a simple way of checking the behavior of a simple SO and should always be written first.  A ServerObject test however will be more realistic and allow you to test the interactions between multiple SOs. 
+ 
 ### Developing HelloSO
 
 To run the test:
 1. Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
 2.Open Test Runner in the Unity Editor by clicking on `Window> General  > TestRunner`.
-3.Right Click on `HelloWorldTest` inside of Test Runner and select `Run`.<br/>
+3.Right Click on `HelloWorldSOUnit` inside of Test Runner and select `Run`.<br/>
 4.Observe that the test fails with the message.
 
 ```
@@ -138,6 +140,29 @@ namespace HelloWorld.SOs
 6.Now re-run the test and observe the `Exception` in the test console:
 
 ```
+GPF.ServerObjects.HandlerDoesNotAcceptClientMessagesException : Message Handler for MyNameIs in HelloSO does not accept message from client.
+```
+
+7. We can fix this by adding a `[FromClient]` to the MyNameIs Message Handler on line 16.  GPF makes you whitelist any handlers that should be messaged by the client for security reasons.
+
+8.   Run the test again and observe the `Exception` in the test console:
+```
+Expected: "Hello World"
+  But was:  "What's your name?"
+```
+
+9.This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 14 of `HelloSO` that looks like this:
+
+```csharp
+void Handler(MyNameIs message)
+{
+    greeting = "Hello " + message.name;
+}
+```
+
+10. Now re-run the test and observe that the test is green/passing.  However, remember that Unit Tests don't use to much of game plumbing framework, and really just test the game logic within an SO.  We need to try an actual ServerObject Test.
+
+```
 Syncer.GetServerObject Trying to sync not non-Syncable: hello/wPCpG8wXg99Y-59ZXbUOD3ftuf6EwJCQqBkCy2pvDMQ_ with type HelloSO
 ```
 
@@ -147,7 +172,7 @@ This occurs because on line 18 we called this code
 await syncer.Sync(helloSOID)
 ```
 
-78.Here we are attempting to sync to a `HelloSO`. By default, the client can not sync to SOs. Enable this functionality by adding the `[Syncable]` attribute to the class, so it now looks like this:
+11. Here we are attempting to sync to a `HelloSO`. By default, the client can not sync to SOs. Enable this functionality by adding the `[Syncable]` attribute to the class, so it now looks like this:
 
 ```csharp
 namespace HelloWorld.SOs
@@ -157,94 +182,52 @@ namespace HelloWorld.SOs
     public class HelloSO : ServerObject
 ```
 
-8.Run the test and observe the Exception:
-
-```
-Expected: "Hello World"
-  But was:  "What's your name?"
-```
-
-9.This Exception is being thrown by the NUnit test framework and occurs because we haven't implemented the logic to set greetings yet. Add a `Handler` on line 14 of `HelloSO` that looks like this:
+11.  Now your test will pass and the full class will look like this:
 
 ```csharp
-void Handler(MyNameIs message)
-{
-    greeting = "Hello " + message.name;
-}
-```
-
-Now, this line of code from the `HelloWorldTest`:
-
-```csharp
-await syncer.SendWait(helloSO, new HelloSO.MyNameIs { name = "World" });
-```
-
-will cause the new SO handler to be triggered and greeting to be updated.
-
-10.Run the test and observe the Exception:
-
-```
-at HelloWorldTests.HelloWorldTest+<Run>d__0.MoveNext () [0x00125] in Assets\Apps\HelloWorld\Editor\HelloWorldTest.cs:25
---- End of stack trace from previous location where exception was thrown ---
-...
----
-Connection 1 open with connect time: 00:00:00.0739987. backlog: 2
-hello/EtcuCK5qwl...:Method with params ServerObjects.HelloSO+MyNameIs not allowed to handle messages from WSS_CLIENT.
-...
-```
-
-this test still doesn't pass and this line in the list of exceptions tells us why
-
-```
-ServerObjects.HelloSO+MyNameIs not allowed to handle messages from WSS_CLIENT.
-```
-
-It's because, by default, SOs don't handle messages from the client, so our handler was never run. 10. Enable this ability by adding the `[FromClient]` attribute to the method. Once you do that, your test will pass and the full class will look like this:
-
-```csharp
-using GPF.ServerObjects;
-
 namespace HelloWorld.SOs
 {
-    [Syncable]
+    using GPF.ServerObjects;
+
+    [DataStorePath("sync.hellos")]
     [Register("hello")]
+    [Syncable]
     public class HelloSO : ServerObject
     {
         public string greeting = "What's your name?";
 
-        public class MyNameIs : ServerObjectMessage {
+        public class MyNameIs : ServerObjectMessage
+        {
             public string name;
         }
 
         [FromClient]
-        void Handler(MyNameIs message)
+        private void Handler(MyNameIs message)
         {
-            greeting = "Hello " + message.name;
+            this.greeting = "Hello " + message.name;
         }
 
-        public override SOID ID { get; set; }
+        public override string ToString()
+        {
+            return "greeting=" + this.greeting;
+        }
     }
 }
 ```
 
 Run the test again and it should turn green.
 
-### Now you will need to follow these instructions to make sure we can deploy to a remote server. 
-[Connecting to a remote server.](https://github.com/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
-
 ### Deploy SO
-
 `ServerObjects` are made to be developed using a mock cloud, until they work, and at which point they should be deployed and ran remotely. In order to demonstrate this, we must now deploy our SOs.
 
-Simply go to the Unity Menu `GPF -> Deploy Server`
+1. Now you will need to follow these instructions to set it up so we can deploy to a remote server. 
+[Connecting to a remote server.](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
+2. Simply go to the Unity Menu `GPF -> Deploy Server`
 ### Test SO Remotely
-
 1.Now that the SO is up, switch to remote mode: In the Unity editor, go to `GPF -> Settings` and set `Backend Type` to `Cloud`.
 
-2.Clear the DB: in the Unity editor, go to `GPF -> Clear Remote DB`
-
-3.Run the unit test again and observe it turn green on the server.
+2.Run the unit test again and observe it turn green on the server.
 
 <center><h2>
     Congratulations! You've just built and deployed a ServerObject.</h2></center>
