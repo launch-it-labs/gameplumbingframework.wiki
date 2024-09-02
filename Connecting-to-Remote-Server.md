@@ -36,8 +36,6 @@ We use AWS to streamline development backend deployment. This setup is for devel
 - **Store Keys Securely**: Keep the Access Key ID and Secret Access Key safe; they cannot be retrieved later.
 
 ### 3.4 Configure AWS CLI
-
-- **Install CLI**: [Install the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) if not already installed.
 - **Configure CLI**: Run `aws configure` in your terminal, input your access keys, choose a default region, and set the output format.
 - **Verify Configuration**: Test with `aws s3 ls` to ensure proper configuration.
 
