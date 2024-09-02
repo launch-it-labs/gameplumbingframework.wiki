@@ -51,42 +51,71 @@ namespace HelloWorld.SOs
 
 1.Create an `Editor` folder in your Assets folder<br/>
 
-2.Right click on the `ServerObjects` folder you just created within the `Project` window and select `Create -> -> GPF -> Server Object Test` and name it "HelloWorldTest"
+2.Right click on the `Editor` folder you just created and select `Create -> -> GPF -> Server Object Test` and name it "HelloWorldSOUnit"
 
 3.Open it and edit it so it looks like this:<br/>
 
-```csharp
-using HelloWorld.SOs;
-using GPF;
-using GPF.ServerObjects;
-using GPFEditor;
-using System.Threading.Tasks;
-using NUnit.Framework;
+```csharpnamespace HelloWorldTests
+{
+    using System.Threading.Tasks;
+    using GPFEditor;
+    using HelloWorld.SOs;
+    using NUnit.Framework;
 
+    [TestFixture]
+    [Category("HelloWorld")]
+    internal sealed class HelloWorldSOUnit : ServerObjectUnitTest
+    {
+        public override async Task Run()
+        {
+            var probe = SOUnitTester<HelloSO>.Create();
+            //probe.ClientSend(new HelloSO.MyNameIs { name = "World" });
+            _ = await probe.ClientSend(new HelloSO.MyNameIs { name = "World" });
+            // Now let's check to see things went as planned.
+            Assert.That(probe.so.greeting, Is.EqualTo("Hello World"));
+        }
+    }
+}
+
+```
+
+2.Right click on the `Editor` folder again and select `Create -> -> GPF -> Server Object Test` and name it "HelloWorldTest"
+
+3.Open it and edit it so it looks like this:<br/>
+
+```
 namespace HelloWorldTests
 {
-    sealed class HelloWorldTest : ServerObjectTest
+    using System.Threading.Tasks;
+    using GPF.ServerObjects;
+    using GPFEditor;
+    using HelloWorld.SOs;
+    using NUnit.Framework;
+
+    [Category("HelloWorld")]
+    internal sealed class HelloWorldTest : ServerObjectTest
     {
         public override async Task Run()
         {
             // Create a syncer
-            var syncer = CreateSyncer("default");
+            var syncer = this.CreateSyncer("default");
 
             //get an ID
-            var helloSOID =  Registry.GetId<HelloSO>();
+            var helloSOID = SOID.CreateUnique<HelloSO>();
 
             // get reference to helloSO
-            HelloSO helloSO = await syncer.Sync(helloSOID);
+            var helloSO = await syncer.Sync(helloSOID);
 
             // Let's tell the SO our name so it can say hello to us.
             // Note  await syncer.SendUpdateWait doesn't return until the SO is updated.
             await syncer.SendWait(helloSO, new HelloSO.MyNameIs { name = "World" });
 
             // Now let's check to see things went as planned.
-            Assert.That(helloSO.greeting, Is.EqualTo("Hello World") );
+            Assert.That(helloSO.greeting, Is.EqualTo("Hello World"));
         }
     }
 }
+
 ```
 
 ### Developing HelloSO
@@ -94,7 +123,7 @@ namespace HelloWorldTests
 To run the test:
 1. Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
 2.Open Test Runner in the Unity Editor by clicking on `Window> General  > TestRunner`.
-3.Right Click on `HelloWorldTest`inside of Test Runner and select `Run`.<br/>
+3.Right Click on `HelloWorldTest` inside of Test Runner and select `Run`.<br/>
 4.Observe that the test fails with the message.
 
 ```
