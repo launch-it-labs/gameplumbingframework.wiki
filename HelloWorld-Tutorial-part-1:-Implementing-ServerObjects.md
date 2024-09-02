@@ -67,7 +67,6 @@ namespace HelloWorldTests
         public override async Task Run()
         {
             var probe = SOUnitTester<HelloSO>.Create();
-            //probe.ClientSend(new HelloSO.MyNameIs { name = "World" });
             _ = await probe.ClientSend(new HelloSO.MyNameIs { name = "World" });
             // Now let's check to see things went as planned.
             Assert.That(probe.so.greeting, Is.EqualTo("Hello World"));
