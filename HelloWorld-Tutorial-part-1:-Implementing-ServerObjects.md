@@ -52,7 +52,8 @@ namespace HelloWorld.SOs
 
 3.Open it and edit it so it looks like this:<br/>
 
-```csharpnamespace HelloWorldTests
+```csharp
+namespace HelloWorldTests
 {
     using System.Threading.Tasks;
     using GPFEditor;
@@ -73,7 +74,6 @@ namespace HelloWorld.SOs
         }
     }
 }
-
 ```
 
 4.Right click on the `Editor` folder again and select  `Create -> C# Script` and name it "HelloWorldTest"
