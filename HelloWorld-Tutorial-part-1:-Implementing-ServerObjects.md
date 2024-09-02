@@ -25,11 +25,10 @@ namespace HelloWorld.SOs
     {
         public string greeting = "What's your name?";
 
-        public class MyNameIs : ServerObjectMessage {
+        public class MyNameIs : ServerObjectMessage
+        {
             public string name;
         }
-
-        public override SOID ID { get; set; }
     }
 }
 ```
