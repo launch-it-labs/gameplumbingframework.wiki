@@ -23,7 +23,7 @@ We use AWS to streamline development backend deployment. This setup is for devel
 
 - **Log in to AWS**: Go to the [AWS Management Console](https://aws.amazon.com/console/) and log in.
 - **Access IAM**: Search for "IAM" in the AWS console search bar and select it.
-- **Add New User**: Click "Users" > "Create User", name the user (e.g., `gpf_cli`), and set permissions (see below).
+- **Add New User**: Click "Users" > "Create User", name the user (e.g., `gpf_cli`).  You will not need this user to have console access.
 
 ### 3.2 Assign Permissions
 
