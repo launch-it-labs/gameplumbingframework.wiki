@@ -12,7 +12,7 @@ _Click the image below to watch the Hello World part 1 video on YouTube._
 
 ### Write SO
 
-1.Right click on the `ServerObjects` folder you just created within the `Project` window and select `Create -> GPF -> Server Object` and name it "HelloSO".
+1.Right click on the `ServerObjects` folder you just created within the `Project` window and select `Create -> C# Script` and name it "HelloSO".
 
 2.Open it and edit it so it looks like this:<br/>
 
@@ -47,11 +47,11 @@ namespace HelloWorld.SOs
 }
 ```
 
-### Write SO Test
+### Write SO Tests
 
 1.Create an `Editor` folder in your Assets folder<br/>
 
-2.Right click on the `Editor` folder you just created and select `Create -> -> GPF -> Server Object Test` and name it "HelloWorldSOUnit"
+2.Right click on the `Editor` folder you just created and select  `Create -> C# Script` and name it "HelloWorldSOUnit"
 
 3.Open it and edit it so it looks like this:<br/>
 
@@ -79,7 +79,7 @@ namespace HelloWorld.SOs
 
 ```
 
-2.Right click on the `Editor` folder again and select `Create -> -> GPF -> Server Object Test` and name it "HelloWorldTest"
+2.Right click on the `Editor` folder again and select  `Create -> C# Script` and name it "HelloWorldTest"
 
 3.Open it and edit it so it looks like this:<br/>
 
