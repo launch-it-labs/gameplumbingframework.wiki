@@ -2,6 +2,8 @@
 
 `ViewBindings` are responsible for updating UI automatically when the `variable` value changes. With the exception of `ListVB` all of the other `ViewBindings` expect `variable` to be cast-able to string.
 
+GPF comes packaged with many ViewBindings that you can re-use.  You can also build your own.  This section discusses the ViewBindings that are provided by GPF.
+
 Many `ViewBindings` requires another component to also be attached to the same `GameObject` because the `ViewBinding` will set the value of the component based on the `variable` field. We refer this as the "Companion" in the table below.
 
 ### ViewBindings Descriptions
