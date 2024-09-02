@@ -79,9 +79,9 @@ namespace HelloWorld.SOs
 
 ```
 
-2.Right click on the `Editor` folder again and select  `Create -> C# Script` and name it "HelloWorldTest"
+4.Right click on the `Editor` folder again and select  `Create -> C# Script` and name it "HelloWorldTest"
 
-3.Open it and edit it so it looks like this:<br/>
+5.Open it and edit it so it looks like this:<br/>
 
 ```
 namespace HelloWorldTests
@@ -130,7 +130,7 @@ To run the test:
 System.Exception : You need to register type ServerObjects.HelloSO with the [Register()] attribute
 ```
 
-4.Every `ServerObject` needs to be registered with a string that allows the system to associate IDs to Server Objects. Let's insert a line to do that on line 7 of `HelloSO.cs` so it looks like this:
+5.Every `ServerObject` needs to be registered with a string that allows the system to associate IDs to Server Objects. Let's insert a line to do that on line 7 of `HelloSO.cs` so it looks like this:
 
 ```csharp
 namespace HelloWorld.SOs
@@ -139,7 +139,7 @@ namespace HelloWorld.SOs
     public class HelloSO : ServerObject
 ```
 
-5.Now re-run the test and observe the `Exception` in the test console:
+6.Now re-run the test and observe the `Exception` in the test console:
 
 ```
 Syncer.GetServerObject Trying to sync not non-Syncable: hello/wPCpG8wXg99Y-59ZXbUOD3ftuf6EwJCQqBkCy2pvDMQ_ with type HelloSO
@@ -151,7 +151,7 @@ This occurs because on line 18 we called this code
 await syncer.Sync(helloSOID)
 ```
 
-6.Here we are attempting to sync to a `HelloSO`. By default, the client can not sync to SOs. Enable this functionality by adding the `[Syncable]` attribute to the class, so it now looks like this:
+78.Here we are attempting to sync to a `HelloSO`. By default, the client can not sync to SOs. Enable this functionality by adding the `[Syncable]` attribute to the class, so it now looks like this:
 
 ```csharp
 namespace HelloWorld.SOs
@@ -161,14 +161,14 @@ namespace HelloWorld.SOs
     public class HelloSO : ServerObject
 ```
 
-7.Run the test and observe the Exception:
+8.Run the test and observe the Exception:
 
 ```
 Expected: "Hello World"
   But was:  "What's your name?"
 ```
 
-8.This Exception is being thrown by the NUnit test framework and occurs because we haven't implemented the logic to set greetings yet. Add a `Handler` on line 14 of `HelloSO` that looks like this:
+9.This Exception is being thrown by the NUnit test framework and occurs because we haven't implemented the logic to set greetings yet. Add a `Handler` on line 14 of `HelloSO` that looks like this:
 
 ```csharp
 void Handler(MyNameIs message)
@@ -185,7 +185,7 @@ await syncer.SendWait(helloSO, new HelloSO.MyNameIs { name = "World" });
 
 will cause the new SO handler to be triggered and greeting to be updated.
 
-9.Run the test and observe the Exception:
+10.Run the test and observe the Exception:
 
 ```
 at HelloWorldTests.HelloWorldTest+<Run>d__0.MoveNext () [0x00125] in Assets\Apps\HelloWorld\Editor\HelloWorldTest.cs:25
