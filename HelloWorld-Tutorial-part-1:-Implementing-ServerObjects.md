@@ -17,10 +17,13 @@ _Click the image below to watch the Hello World part 1 video on YouTube._
 2.Open it and edit it so it looks like this:<br/>
 
 ```csharp
-using GPF.ServerObjects;
-
 namespace HelloWorld.SOs
 {
+    using GPF.ServerObjects;
+
+    [DataStorePath("sync.hellos")]
+    [Syncable]
+    [Register("hello")]
     public class HelloSO : ServerObject
     {
         public string greeting = "What's your name?";
@@ -28,6 +31,17 @@ namespace HelloWorld.SOs
         public class MyNameIs : ServerObjectMessage
         {
             public string name;
+        }
+
+        [FromClient]
+        private void Handler(MyNameIs message)
+        {
+            this.greeting = "Hello " + message.name;
+        }
+
+        public override string ToString()
+        {
+            return "greeting=" + this.greeting;
         }
     }
 }
