@@ -23,20 +23,20 @@ We use AWS to streamline development backend deployment. This setup is for devel
 
 - **Log in to AWS**: Go to the [AWS Management Console](https://aws.amazon.com/console/) and log in.
 - **Access IAM**: Search for "IAM" in the AWS console search bar and select it.
-- **Add New User**: Click "Users" > "Create User", name the user (e.g., `gpf_cli`).  You will not need this user to have console access.
+- **Add New User**: Click "Users" > "Create User", name the user (e.g., `gpf_cli`).  
+-- You will not need this user to have console access.
 
 ### 3.2 Assign Permissions
-
-- **Permissions**: Under "Set permissions", attach the `AdministratorAccess` policy.
+- **Permissions**: Under "Set permissions", Choose `Attach policies directly` and attach the `AdministratorAccess` policy.
 - **Review and Create**: Proceed through the "Next" steps and click "Create User".
 
 ### 3.3 Generate CLI Access Keys
 
-- **Create Keys**: After creating the user, generate and download the access keys (`.csv` file).
+- **Create Keys**: After creating the user,  click on the user and click `Create access key` and choose `Command Line Interface (CLI)` and generate and download the access keys (`.csv` file).
 - **Store Keys Securely**: Keep the Access Key ID and Secret Access Key safe; they cannot be retrieved later.
 
 ### 3.4 Configure AWS CLI
-- **Configure CLI**: Run `aws configure` in your terminal, input your access keys, choose a default region, and set the output format.
+- **Configure CLI**: Run `aws configure --profile gpf_cli` in your terminal, input your access keys, choose a default region, and set the output format.
 - **Verify Configuration**: Test with `aws s3 ls` to ensure proper configuration.
 
 ## 4. Register Your AWS Account ID
@@ -46,23 +46,25 @@ _We use your AWS ID to ensure the correct installation and track registrations. 
 
 ## 5. Configure Unity for Remote Mode
 
-In Unity, navigate to `GPF -> Stack Manager`, select the AWS Profile you setup (gpf_cli), and enter your API Key.
+In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli), and enter your API Key that you received from letstalk@gameplumbers.com.  Then add all regions you are interested in working with
 
 ## 6. Deploy It!
+Under stack manager click `Deploy New` to deploy a new stack.
+- You will need to select a region and come up with a stack name.
+- If you have a DNS setup, it's better to Use DNS (with aws) for security reasons, however if you are just playing around, you don't need to Use DNS.
 
-Deploy your stack by choosing a region and Stack Name, then click `Deploy New`. This process takes 3-5 minutes. Verify the deployment in your AWS console under `CloudFormation`.
+This process takes 3-5 minutes. Verify the deployment in your AWS console under `CloudFormation`.
 
 **<center>Congrats on deploying your GPF Remote Stack!</center>**
 
 You’ll need to redeploy whenever you modify a `ServerObject` for remote testing.
 
-[Learn about configuring future deployments here.](https://github.com/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations)
+[Learn about configuring future deployments here.](/gameplumbingframework/wiki/Deploy-Configurations)
 
 ## 7. Run Unit Tests Remotely
 
-- **Set Backend to Fargate**: Go to `GPF -> Settings` and switch `Backend Type` to `Fargate`.
+- **Set Backend**: Go to `GPF -> Settings` and switch `Backend Type` to `Fargate`. Under stack choose the stack you just deployed
 - **Run Tests**: Run the unit tests in `Test Runner` again. These may take longer due to network delays.
-- **Monitor AWS**: Check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
-- **Reset Remote State**: Use `GPF -> Settings -> Stack Manager`.
+- **Monitor AWS**: You can also check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
 
 ## 8. [Go Through the Hello World Tutorial](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
