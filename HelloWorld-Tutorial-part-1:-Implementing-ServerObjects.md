@@ -220,14 +220,9 @@ Run the test again and it should turn green.
 ### Deploy SO
 `ServerObjects` are made to be developed using a mock cloud, until they work, and at which point they should be deployed and ran remotely. In order to demonstrate this, we must now deploy our SOs.
 
-1. Now you will need to follow these instructions to set it up so we can deploy to a remote server. 
+Now you will need to follow these instructions to set it up so we can deploy to a remote server. 
 [Connecting to a remote server.](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
-2. Simply go to the Unity Menu `GPF -> Deploy Server`
-### Test SO Remotely
-1.Now that the SO is up, switch to remote mode: In the Unity editor, go to `GPF -> Settings` and set `Backend Type` to `Cloud`.
-
-2.Run the unit test again and observe it turn green on the server.
 
 <center><h2>
     Congratulations! You've just built and deployed a ServerObject.</h2></center>
