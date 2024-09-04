@@ -130,3 +130,7 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 ![Hello World Final](https://docs.gameplumbers.com/images/hello-world-final.png)
 
 <center><h2>Congratulations! You are syncing data from a remote computer all the way into your UI.</h2></center>
+
+### Learn More
+[Learn more about Hooking up UI here](/launch-it-labs/gameplumbingframework/wiki/Guide-to-Hooking-Up-UI/)
+[Learn more about ServerObjects here](/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
