@@ -182,7 +182,7 @@ namespace HelloWorld.SOs
     public class HelloSO : ServerObject
 ```
 
-11.  Now your test will pass and the full class will look like this:
+12.  Now your test will pass and the full class will look like this:
 
 ```csharp
 namespace HelloWorld.SOs
@@ -223,9 +223,7 @@ Run the test again and it should turn green.
 Now you will need to follow these instructions to set it up so we can deploy to a remote server. 
 [Connecting to a remote server.](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
-
 <center><h2>
     Congratulations! You've just built and deployed a ServerObject.</h2></center>
 
-### Part 2
-## 8. [Now go to Part 2](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-2:-Hooking-up-UI/)
+[Now go to Part 2 to hook up the UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-2:-Hooking-up-UI/)
