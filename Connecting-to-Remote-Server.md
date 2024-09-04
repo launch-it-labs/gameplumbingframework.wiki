@@ -67,4 +67,4 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 - **Run Tests**: Run the unit tests in `Test Runner` again. These may take longer due to network delays.
 - **Monitor AWS**: You can also check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
 
-## 8. [Go Through the Hello World Tutorial](https://github.com/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1:-Implementing-ServerObjects/)
+## 8. [If you were following the hello world tutorial, you can now go to part 2](/gameplumbingframework/wiki/Hello-World-Tutorial-part-2:-Inspecting-Interactions/)
