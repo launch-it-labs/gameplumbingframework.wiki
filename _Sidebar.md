@@ -3,8 +3,6 @@
 
 [2 - Hooking up UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-2:-Hooking-up-UI/)
 
-[3 - Manual Testing](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-3:-Manual-Testing/)
-
 # Guides
 [Connecting with Remote Server](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
