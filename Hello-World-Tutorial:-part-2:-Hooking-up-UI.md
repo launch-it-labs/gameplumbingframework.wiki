@@ -1,4 +1,4 @@
-Now that our SO works, the next step is to hook it up to UI.
+Now that our SO works, the next step is to hook it's data up to UI.
 
 _Click the image below to watch the Helloworld part 3video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/6vubN8K97sA/0.jpg)](https://www.youtube.com/watch?v=6vubN8K97sA)
@@ -8,7 +8,7 @@ _Click the image below to watch the Helloworld part 3video on YouTube._
 
 1.Create and save a new `Scene` from the `Project` window under `Assets\Scenes` called `HelloWorld`
 
-2.Select that scene from the `Hierarchy` window, add an empty `GameObject`, call it `Controller`, and add a new script component to it called `HelloWorldController`. This is where we will refer to `Syncer` (the object that let's us access `ServerObjects`). This script will also contain our button callback code.
+2.Select that scene from the `Hierarchy` window, add an empty `GameObject`, call it `Controller`, and add a new script component to it called `HelloWorldController`. This is where we will instantiate `Syncer` (and thus get access to `ServerObjects`). This script will also contain our button callback code.
 
 3.Open the newly created script and replace the `using` block with these lines:
 
@@ -19,7 +19,7 @@ using HelloWorld.SOs;
 using GPF.ServerObjects;
 ```
 
-4.Add these statements to the classes variable declarations.
+4.Add these statements to the classes variable declarations. `Syncer` is the main hook into the framework and `HelloSO` will allow us to access the SO we built.
 
 ```csharp
 private Syncer syncer;
@@ -31,9 +31,9 @@ private HelloSO helloSO;
 ```csharp
 syncer = Syncer.CreateSyncer();
 // get an ID, for learning puposes use a hard coded value "hello_object_id"
-var helloSOID = Registry.GetId<HelloSO>("hello_object_id");
+var helloSOID = = SOID.CreateUnique<HelloSO>();
 // get reference to helloSO
-helloSO = await syncer.Sync(helloSOID);
+helloSO = await this.syncer.Sync(helloSOID);
 ```
 
 6.Since we plan on creating a button that will send `World` to `Syncer`, add the callback code for that button. We can copy and paste the guts from our unit test into a `SendName` function in `HelloWorldController`:
@@ -41,24 +41,25 @@ helloSO = await syncer.Sync(helloSOID);
 ```csharp
  public void SendName()
  {
-    //get an ID
-    var helloSOID = Registry.GetId<HelloSO>();
+     var syncer = this.CreateSyncer("default");
+     //get an ID
+     var helloSOID = SOID.CreateUnique<HelloSO>();
 
-    // get reference to helloSO
-    HelloSO helloSO = await syncer.Sync(helloSOID);
+     // get reference to helloSO
+     var helloSO = await syncer.Sync(helloSOID);
 
     // Let's tell the SO our name so it can say hello to us.
     // Note  await syncer.SendUpdateWait doesn't return until the SO is updated.
     await syncer.SendWait(helloSO, new HelloSO.MyNameIs { name = "World" });
-
-    // Now let's check to see things went as planned.
-    Assert.That(helloSO.greeting, Is.EqualTo("Hello World") );
  }
 ```
 
-The problem with this code is every time we click the button, we will be sending our name to a different instance of `HelloSO`, because `Registry.GetId()` returns a random ID when we don't pass it a suffix string.
+The problem with this code is every time we click the button, we will be sending our name to a different instance of `HelloSO`, because `Registry.GetId()` returns a random ID when we don't pass it a suffix string.  Let's fix this by adding the following line `HelloSO`
+```
+public static readonly SOID<HelloSO> Main = new("main");
+```
 
-7.What we need to do instead is make the ID of the `HelloSO` we are communicating with a class variable. We also need to create a Datastore link to that SO so our UI can reflect it's state. Replace the code in `HelloWorldController` with the following code (that incorporates these refactors).
+7.Now we can refer to that static value. We also need to create a Datastore link to that SO so our UI can reflect it's state. Replace the code in `HelloWorldController` with the following code (that incorporates these refactors).
 
 ```csharp
 using GPF;
@@ -77,15 +78,13 @@ public class HelloWorldController : MonoBehaviour
     {
         syncer = Syncer.CreateSyncer();
         // get an ID, for learning puposes use a hard coded value "hello_object_id"
-        var helloSOID = Registry.GetId<HelloSO>("hello_object_id");
-        // get reference to helloSO
-        helloSO = await syncer.Sync(helloSOID);
+        this.helloSO =  await this.syncer.Sync(HelloSO.Main);
     }
 
     public void SendName()
     {
        // Let's tell the SO our name so it can say hello to us.
-       syncer.Send(helloSO, new HelloSO.MyNameIs { name = "World" });
+       syncer.Send(this.helloSO, new HelloSO.MyNameIs { name = "World" });
     }
 }
 ```
