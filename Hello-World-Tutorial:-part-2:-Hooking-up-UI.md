@@ -3,6 +3,11 @@ Now that our SO works, the next step is to hook it's data up to UI.
 _Click the image below to watch the Helloworld part 3video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/6vubN8K97sA/0.jpg)](https://www.youtube.com/watch?v=6vubN8K97sA)
 
+### Singleton SOs
+One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO.
+```
+public static readonly SOID<HelloSO> Main = new("main");
+```
 
 ### Adding a controller
 
@@ -29,29 +34,20 @@ private HelloSO helloSO;
 5.Replace the Start function with this code:
 
 ```csharp
-  private async void Start()
-  {
-      this.syncer = Syncer.CreateSyncer();
-      // get an ID, for learning puposes use a hard coded value "hello_object_id"
-      var helloSOID = SOID.CreateUnique<HelloSO>();
-      // get reference to helloSO
-      helloSO = await this.syncer.Sync(helloSOID);
-  }
+    private async void Start()
+    {
+        this.syncer = Syncer.CreateSyncer();
+        this.helloSO = await this.syncer.Sync(HelloSO.Main);
+    }
 ```
 
-One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO.
-```
-public static readonly SOID<HelloSO> Main = new("main");
-```
-
-6.Now we can refer to that static value. We also need to create a Datastore link to that SO so our UI can reflect it's state. 
-Add the following function to HelloWorldControllerso we can handle the "Send" button click:
+6.Add the following function to HelloWorldControllerso we can handle the "Send" button click:
 
 ```csharp
     public void SendName()
     {
         // Let's tell the SO our name so it can say hello to us.
-        syncer.Send(helloSO, new HelloSO.MyNameIs { name = "World" });
+        syncer.Send(this.helloSO, new HelloSO.MyNameIs { name = "World" });
     }
 ```
 
