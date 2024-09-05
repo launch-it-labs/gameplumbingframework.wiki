@@ -26,72 +26,38 @@ private Syncer syncer;
 private HelloSO helloSO;
 ```
 
-5.Add this code to the Start function:
+5.Replace the Start function with this code:
 
 ```csharp
-syncer = Syncer.CreateSyncer();
-// get an ID, for learning puposes use a hard coded value "hello_object_id"
-var helloSOID = = SOID.CreateUnique<HelloSO>();
-// get reference to helloSO
-helloSO = await this.syncer.Sync(helloSOID);
+  private async void Start()
+  {
+      this.syncer = Syncer.CreateSyncer();
+      // get an ID, for learning puposes use a hard coded value "hello_object_id"
+      var helloSOID = SOID.CreateUnique<HelloSO>();
+      // get reference to helloSO
+      helloSO = await this.syncer.Sync(helloSOID);
+  }
 ```
 
-6.Since we plan on creating a button that will send `World` to `Syncer`, add the callback code for that button. We can copy and paste the guts from our unit test into a `SendName` function in `HelloWorldController`:
-
-```csharp
- public void SendName()
- {
-     var syncer = this.CreateSyncer("default");
-     //get an ID
-     var helloSOID = SOID.CreateUnique<HelloSO>();
-
-     // get reference to helloSO
-     var helloSO = await syncer.Sync(helloSOID);
-
-    // Let's tell the SO our name so it can say hello to us.
-    // Note  await syncer.SendUpdateWait doesn't return until the SO is updated.
-    await syncer.SendWait(helloSO, new HelloSO.MyNameIs { name = "World" });
- }
-```
-
-The problem with this code is every time we click the button, we will be sending our name to a different instance of `HelloSO`, because `Registry.GetId()` returns a random ID when we don't pass it a suffix string.  Let's fix this by adding the following line `HelloSO`
+One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO.
 ```
 public static readonly SOID<HelloSO> Main = new("main");
 ```
 
-7.Now we can refer to that static value. We also need to create a Datastore link to that SO so our UI can reflect it's state. Replace the code in `HelloWorldController` with the following code (that incorporates these refactors).
+6.Now we can refer to that static value. We also need to create a Datastore link to that SO so our UI can reflect it's state. 
+Add the following function to HelloWorldControllerso we can handle the "Send" button click:
 
 ```csharp
-using GPF;
-using UnityEngine;
-using HelloWorld.SOs;
-using GPF.ServerObjects;
-
-public class HelloWorldController : MonoBehaviour
-{
-    private Syncer syncer;
-
-    private HelloSO helloSO;
-
-    // Start is called before the first frame update
-    async void Start()
-    {
-        syncer = Syncer.CreateSyncer();
-        // get an ID, for learning puposes use a hard coded value "hello_object_id"
-        this.helloSO =  await this.syncer.Sync(HelloSO.Main);
-    }
-
     public void SendName()
     {
-       // Let's tell the SO our name so it can say hello to us.
-       syncer.Send(this.helloSO, new HelloSO.MyNameIs { name = "World" });
+        // Let's tell the SO our name so it can say hello to us.
+        syncer.Send(helloSO, new HelloSO.MyNameIs { name = "World" });
     }
-}
 ```
 
 Notice that, inside of `SendName`, we are now using `Syncer.Send` instead of await `Syncer.SendWait`. The difference being, in the test we needed to know the message had been sent and processed before we could evaluate the Assert on the next line, however in this case we can just fire and forgot.
 
-8.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will automatically sync every SO's field values into the `DataStore`.
+7.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will automatically sync every SO's field values into the `DataStore`.
 
 Go back to `HelloSO` inside of `ServerObjects` and add this attribute to the top of the class
 
