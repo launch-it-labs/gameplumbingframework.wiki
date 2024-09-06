@@ -88,7 +88,6 @@ You should have an error that says `Client version does not match.`.  This is be
 ### View game state with DataStore Explorer
 
 `DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  With the game running, click on `GPF -> DataStore Explorer.` Then click on `hello_object` within the datastore explorer and observe the initial state of the helloSO.
-![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
 
 
 ### Adding UI to the Scene
@@ -100,8 +99,6 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 3.Attach `Example Text VB` Component to `greeting_txt`. This is a `ViewBinding` that comes with `GPF` that allows us to sync SO state to UI.
 
 4.Set `variable` inside of the `Example Text VB` to `hello_object.greeting`.
-
-![Text View](https://docs.gameplumbers.com/images/text_view_sq.png)
 
 5.Play the scene, you should see the text "What's your name?" in the Editor window because this is the default text in the SO.
 
