@@ -62,11 +62,11 @@ Go back to `HelloSO` inside of `ServerObjects` and add this attribute to the top
 [DataStorePath("sync.hello")]
 ```
 
-This will tell `Syncer` where to put the SO's values within the datastore, and subsequently let us bind it's fields to UI.
+This will tell `Syncer` where to put the SO's values within the datastore, and subsequently let us bind it's fields to UI.  You will now be able to inspect the HelloSO values at runtime using `DataStore Explorer`
 
 ### View game state with DataStore Explorer
 
-`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app by clicking on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
+`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  Run the game, then click on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
 ![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
 
 ### Adding UI to the Scene
