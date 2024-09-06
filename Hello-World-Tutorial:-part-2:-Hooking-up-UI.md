@@ -54,20 +54,28 @@ private HelloSO helloSO;
 
 Notice that, inside of `SendName`, we are now using `Syncer.Send` instead of await `Syncer.SendWait`. The difference being, in the test we needed to know the message had been sent and processed before we could evaluate the Assert on the next line, however in this case we can just fire and forgot.
 
-7.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will automatically sync every SO's field values into the `DataStore`.
+7.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will sync every SO's field values into the `DataStore`.  To set that up add this alias class inside of HelloWorldController.
+```
+    [DataPaths]
+    public class HWDataPaths
+    {
+        [DataPaths.SoAlias(typeof(HelloSO))]
+        public const string HELLO = "hello_object";
+    }
+```
 
-Go back to `HelloSO` inside of `ServerObjects` and add this attribute to the top of the class
+8. Then add this line of code at the end of the Start method so the path "hello_object" are aliased to the serverObject `this.helloSO`
+```
+ this.syncer.Alias(this.helloSO, HWDataPaths.HELLO);
+```
+
+9. Go back to `HelloSO` inside of `ServerObjects` and add this attribute to the top of the class, so `this.helloSO` get's a home inside of the data store.
 
 ```csharp
 [DataStorePath("sync.hello")]
 ```
 
-This will tell `Syncer` where to put the SO's values within the datastore, and subsequently let us bind it's fields to UI.  You will now be able to inspect the HelloSO values at runtime using `DataStore Explorer`
-
-### View game state with DataStore Explorer
-
-`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  Next time you run the game, click on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
-![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
+ You will now be able to inspect the HelloSO values at runtime using `DataStore Explorer` (through the alias `hello_object` or directly)
 
 ### Running the Game
 We've made some changes, and so it's a good time to try to run the game to make sure everything is working correctly.  
@@ -77,16 +85,21 @@ If you see the "Directory not found" error, it means we haven't correctly told t
 
 You should have an error that says `Client version does not match.`.  This is because the backend needs to be re-deployed so our changes to HelloSO are up.  You can re-deploy simply by clicking the "redeploy" button. Once redeployed, run the game and check out the datastore explorer while the game runs.
 
+### View game state with DataStore Explorer
+
+`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  With the game running, click on `GPF -> DataStore Explorer.` Then click on `hello_object` within the datastore explorer and observe the initial state of the helloSO.
+![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
+
 
 ### Adding UI to the Scene
 
 Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObject -> UI-> Canvas` to add a `Canvas`, name it "Canvas"
 
-2.Within the `Hierarchy` window, select the `Canvas` click `GameObject -> UI-> Text` and name it `greeting_txt`. Set the `Text` field to "Hello Default" to help us confirm our `VeiwBinding` properly takes control of `greeting_txt`.
+2.Within the `Hierarchy` window, select the `Canvas` click `GameObject -> UI-> Legacy -> Text` and name it `greeting_txt`. Set the `Text` field to "Hello Default" to help us confirm our `VeiwBinding` properly takes control of `greeting_txt`.
 
-3.Attach `Text VB` Component to `greeting_txt`. This is a `ViewBinding` that comes with `GPF` that allows us to sync SO state to UI.
+3.Attach `Example Text VB` Component to `greeting_txt`. This is a `ViewBinding` that comes with `GPF` that allows us to sync SO state to UI.
 
-4.Set `variable` to `sync.hello.greeting` (this refers to the datastore attribute we put on HelloSO).
+4.Set `variable` inside of the `Example Text VB` to `hello_object.greeting`.
 
 ![Text View](https://docs.gameplumbers.com/images/text_view_sq.png)
 
