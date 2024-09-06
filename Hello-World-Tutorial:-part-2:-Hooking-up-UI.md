@@ -22,6 +22,7 @@ using GPF;
 using UnityEngine;
 using HelloWorld.SOs;
 using GPF.ServerObjects;
+using System.Threading.Tasks;
 ```
 
 4.Add these statements to the classes variable declarations. `Syncer` is the main hook into the framework and `HelloSO` will allow us to access the SO we built.
