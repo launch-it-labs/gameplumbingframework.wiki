@@ -38,7 +38,7 @@ private HelloSO helloSO;
     private async void Start()
     {
         this.syncer = Syncer.CreateSyncer();
-        this.helloSO = await this.syncer.Sync(HelloSO.Main);
+        this.helloSO = await syncer.Sync(HelloSO.Main);
     }
 ```
 
