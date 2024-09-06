@@ -66,8 +66,17 @@ This will tell `Syncer` where to put the SO's values within the datastore, and s
 
 ### View game state with DataStore Explorer
 
-`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  Run the game, then click on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
+`DataStore Explorer` is a really powerful tool that can confirm whether or not our state is setup correctly when we are debugging issues. Before adding UI, we can play the scene and use the `DataStore Explorer` to look at the state of the app.  Next time you run the game, click on `GPF -> DataStore Explorer.` Then click on sync.hello within the datastore explorer and observe the initial state of the helloSO.
 ![Data Explorer](https://docs.gameplumbers.com/images/hello-world-dataexplorer.png)
+
+### Running the Game
+We've made some changes, and so it's a good time to try to run the game to make sure everything is working correctly.  
+Let's be ambitious and try to run the game remotely.  Make sure that under `GPF -> Project Settings` the backend type is AWS_FARGATE and the stack is the stack we had previously deployed.   Take note that the color indicator near the stack name is yellow now, a warning that we have updated a server object without redeploying.  Run the game now and check for errors.
+
+If you see the "Directory not found" error, it means we haven't correctly told the project settings what folder contains server objects.  Do this by finding your "ServerObjects" folder (where HelloSO lives) after clicking the find button.
+
+You should have an error that says `Client version does not match.`.  This is because the backend needs to be re-deployed so our changes to HelloSO are up.  You can re-deploy simply by clicking the "redeploy" button. Once redeployed, run the game and check out the datastore explorer while the game runs.
+
 
 ### Adding UI to the Scene
 
