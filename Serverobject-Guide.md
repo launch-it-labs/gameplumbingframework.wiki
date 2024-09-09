@@ -44,7 +44,7 @@ LeaderboardSO->>PlayerSO:TopScores
 
 - As the player plays your game, the client translates user gestures into custom messages and sends them to the `PlayerSO`.
 - As a result of these messages, the `PlayerSO’s` state is updated.
-- Because the client syncs to `PlayerSO` in the controller, the state of `PlayerSO` is automatically synced back to the client into the UI by game plumbing framework.
+- Because the client syncs to `PlayerSO` in the controller, the state of `PlayerSO` is automatically synced back to the client into the UI by GPF, so no messages need to ever be sent to the client explicitly.
 - Also as a result of these messages, as the score is updated, it is sent to the `LeaderboardSO`.
 - The `LeaderboardSO` updates its dictionary of player scores and sends a list of the top scores back to the `PlayerSO`
 - The `PlayerSO` updates his local leaderboard data structure and that update is synced down to the client UI.
