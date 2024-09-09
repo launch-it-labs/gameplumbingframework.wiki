@@ -32,13 +32,13 @@ Displays an image based on a `variable` value representing the SpriteID.
 
 `ExampleSelectChildVB`
 
-Turns on one child at a time, based on the `variable` value. Ideal use cases include Menus and showing/hiding elements depending on the state. A feature of `SelectChildVB` is that if you an animation controller with `onEnter` and `onExit` animations for a child, then those animations will be played during state transitions. You can also easily create such a controller by right clicking inside `Assets` and going to `Create -> Game Plumbing Framework -> SelectChildVB Transition`.
+Turns on one child at a time, based on the `variable` value. Ideal use cases include Menus and showing/hiding elements depending on the state. A feature of `ExampleSelectChildVB` is that if you an animation controller with `onEnter` and `onExit` animations for a child, then those animations will be played during state transitions. You can also easily create such a controller by right clicking inside `Assets` and going to `Create -> Game Plumbing Framework -> `SelectChildVB Transition`.
 
 ---
 
 `ExampleAnimationVB`
 
-Controls the animations on a single game object. The value of the `variable` is directly passed to the `AnimationController` on that object in the form of a bool with the value as the name. For example, if the value of the variable in the DataStore is "highlight" then the AnimationVB will set "highlight" to true in the Animation Controller on the object. It will also set all other variables (not "highlight") to false. This is useful for any non-menu that needs to animate.
+Controls the animations on a single game object. The value of the `variable` is directly passed to the `AnimationController` on that object in the form of a bool with the value as the name. For example, if the value of the variable in the DataStore is "highlight" then the ExampleAnimationVB will set "highlight" to true in the Animation Controller on the object. It will also set all other variables (not "highlight") to false. This is useful for any non-menu that needs to animate.
 
 ---
 
