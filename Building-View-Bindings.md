@@ -2,78 +2,74 @@ You can and should build your own `ViewBindings`.
 
 `ViewBindings` connect data in the `DataStore` to UI. There are a set of basic `ViewBindings` that are provided with GPF. The basic `ViewBindings` are very useful, however sometimes you will need UI for a data structure that there isn't an existing `ViewBinding` for, and it's in those instances where you will want to create your own.
 
-This guide walks you through `LeaderboardVB`, a custom `ViewBinding` included with the [Coin Flipper with Leaderboard project](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) project. On first glance, it might not seem necessary to create a new `ViewBinding` since a leaderboard is just an a list of objects, and `ExampleListVB` can already handle that. However, we chose to use an unorthodox data structure for the leaderboard, specifically
+This guide walks you through `FlipButtonVB`, a custom `ViewBinding` included with the [Coin Flipper with Leaderboard project](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) project.
 
+`FlipButtonVB` changes the appears and functionality of the Flip button, so it's enabled when the variable "flipping" is False, and disabled when the variable "Flipping" is true.
+
+Here is the full code:
 ```csharp
-Tuple<string, int>[]
-```
-
-thus, we need to write a new `ViewBinding` that assumes `variable` is of this type.
-
-Let's zoom in to perhaps the least obvious line of code in `LeaderBoardVB.cs`. The last line of the `Start()` function reads:
-
-```csharp
-props.AddListener<Tuple<string, int>[]>(variable, Listener);
-```
-
-Here, `props` gives us the ability to listen to the `DataStore` for changes to `variable`, and run `Listener` when those changes occur. Infact `Listener` will also be run as soon as the listener is added to `props`. The necisity for each `ViewBinding` to use `props` to gain access to the `DataStore` motivates the preceding line as well:
-
-```csharp
- Props.Inject(this);
-```
-
-The code above causes `props` to be able to access the `DataStore` and forces our `LeaderboardVB` class to implement `IPropReceiver`.
-
-The rest of the code is straight forward as the `Listener` function simply leverages it's intimate knowledge of the data structure used by `variables` as well as it's intimate knowledge of the UI in play ,`spots`, to set the UI approprietely.
-
-Here is the complete `LeaderboardVB` class with comments:
-
-```csharp
-
-public class LeaderboardVB : MonoBehaviour, IPropReceiver
+public class FlipButtonVB : MonoBehaviour, IPropReceiver
 {
     // Props give this ViewBinding a unique view of data from the DataStore
     public Props props { get; set; }
 
     // A DataPath field enables autocomplete in the Unity Editor
-    public DataPath variable;
+    public DataPath flipping;
 
-    // The places on the leader board we want to display
-    [Serializable]
-    public class Spot
-    {
-        public Text username;
-        public Text score;
-    }
-    public Spot[] spots = new Spot[0];
+    public GameObject Enabled;
+    public GameObject Disabled;
 
-    void Start()
+    private void Awake()
     {
         // Get our props. Props can be provided from parent objects in the hierarchy
         Props.Inject(this);
 
         // We want the UI to be updated every time the data changes
-        // The change listener will be called whenever the variable value changes
-        props.AddListener<Tuple<string, int>[]>(variable, Listener);
+        // The change listener will be called whenever the SO changes
+        this.props.AddListener<bool>(this.flipping, this.Listener);
     }
 
-    void Listener(Tuple<string, int>[] scores)
+    private void Listener(bool isFlipping)
     {
-        for (int i = 0; i < spots.Length; i++)
-        {
-            if (scores.Length > i)
-            {
-                spots[i].username.text = scores[i].Item1;
-                spots[i].score.text = scores[i].Item2.ToString();
-            }
-            else
-            {
-                spots[i].username.text = "";
-                spots[i].score.text = "";
-            }
-        }
+        this.Enabled.SetActive(!isFlipping);
+        this.Disabled.SetActive(isFlipping);
     }
 }
 ```
+Here, `props` gives us the ability to listen to the `DataStore` for changes to `variable`, and run `Listener` when those changes occur. Infact `Listener` will also be run as soon as the listener is added to `props`. The necessity for each `ViewBinding` to use `props` to gain access to the `DataStore` motivates the preceding line as well:
 
+The rest of the code is straight forward as the `Listener` function simply leverages it's intimate knowledge of the data structure used by `variable` as well as it's intimate knowledge of the UI hierarchy to enable and disable things properly.
+
+To use FlipButtonVB, the "flipping" field needs to be set to `coin.animations.flipping`, which is the location of the variable that dictates whether the coin is flipping or not, based on the CoinSO's value.
+
+The value for `coin.animations.flipping` is set with the following code.  Notice how the datastore allows us to separate code that visualizes state away from the code that determines state.
+
+```CoinController.cs
+[DataPaths]
+public class CoinDataPaths
+{
+...
+    [DataPaths.Value(typeof(bool))]
+    public const string ANIMATING_FLIP = "coin.animations.flipping";
+...
+}
+```
+
+```AnimationStateDetector.cs
+private void Update()
+ {
+     if (this.anim != null)
+     {
+         var currentValue = DataStore.Instance.Get<bool>(CoinDataPaths.ANIMATING_FLIP);
+         var animState = this.anim.GetCurrentAnimatorStateInfo(0);
+         var steady = animState.shortNameHash == this.headsNameHash ||
+             (animState.shortNameHash == this.tailsNameHash && animState.normalizedTime >= 0.99f);
+         var flipping = !steady;
+         if (currentValue != flipping)
+         {
+             DataStore.Instance.Set(CoinDataPaths.ANIMATING_FLIP, flipping);
+         }
+     }
+ }
+```
 [Now learn how to integrate content pipelines here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Content-Pipeline-Guide)
