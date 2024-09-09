@@ -58,44 +58,41 @@ Handlers can have the attribute `[FromClient]` which allows that message to come
 Here is a `Handler` from `CoinLeaderboardSO` that handles the `SendScore` message from a `CoinPlayerSO`, by adding that score to it’s own score list, re-order the scores, and send the top ones back to the player that messaged it.
 
 ```csharp
-public class SendScore : ServerObjectMessage
-{
-    public string username;
-    public int score;
-}
+    public class SendScore : ServerObjectMessage, ITimeStampReceiver
+    {
+        public string Username { get; set; }
+        public int Score { get; set; }
 
-void Handler(SendScore message)
-{
-    scores[message.evt.source] = new Tuple<string, int>(message.username, message.score);
-    var topScores = FindTopScores();
-    Send(message.evt.source, new TopScores { scores = topScores });
-}
+        public DateTime timestamp { get; set; }
+    }
+
+    // Add or update a user's score and username
+    private void Handler(SendScore message)
+    {
+        this.scores[message.Source.GetSOID()] = new LeaderboardRow { username = message.Username, score = message.Score };
+        this.scoresChanged = true;
+        this.SendScoresToView(message.timestamp);
+    }
 ```
 
-`SendScore` inherits from `ServerObjectMessage`, giving it a reference to `evt`. `evt` includes:
-
-- `source`: the name of the SO that sent the update.
-
-- `serverTimestamp`: the time the update was processed on the server.
-
-  Handlers can do 2 things:
+In this example, by implementing ITimeStampReceiver, the handler get's access to the message timestamp.
+Handlers can do 2 things:
 
   1. Alter the state of the SO.
   2. Send messages to other SOs.
 
-  If your client knows the [direct](/security) name of an SO and that SO is `Syncable`, then the client can Sync to it, which is to say `Syncer` will provide the client with an up to date copy of the SO.
+SO’s are not `Syncable` by default. To make them `Syncable` you need to add the `[Syncable]` attribute to the SO.
 
-  SO’s are not `Syncable` by default. To make them `Syncable` you need to add the `[Syncable]` attribute to the SO.
-
-  In the Coin starter project, the CoinPlayerSO is syncable.
+In the Coin project, you can see that the CoinPlayerSO has the `[Syncable]` attribute.
 
 ```csharp
 [Syncable]
+[DataStorePath("sync.coin_players")]
 [Register("coin_player")]
 public class CoinPlayerSO : ServerObject
 ```
 
-The CoinLeaderBoardSO is not syncable. Clients cannot sync to it, even if they know the direct name.
+The CoinLeaderBoardSO is not syncable so clients cannot sync to it.
 
 ```csharp
 [Register("coin_leaderboard")]
@@ -116,7 +113,7 @@ Optional. Signifies that these SOs can be Synced to by the client.
 
 ##### [DataStorePath("sync.coin_players")]
 
-Optional. Allows UI to Sync to an SO, and sets the path by which they do that. All objects of the type will be placed under that path, then the objects id.
+Technically Optional but in practice, required for Syncable SOs. Put's the SOs state in the datastore, thus allowing Viewbindings to sync to that SO.
 
 ### Serialization
 
@@ -136,34 +133,88 @@ There are 3 major constraints you need to be aware of as you develop your own SO
 This code WILL NOT work as intended:
 
 ```csharp
-public class Flip : ServerObjectMessage {}
-[FromClient]
-void Handler(Flip message)
-{
-    Random rand = new Random();
-    var isHeads = rand.Next(2) == 0;
-    if (isHeads)
-        currentStreak++;
-}
+ public class FlipResult : ServerObjectMessage
+ {
+     public bool IsHeads { get; set; }
+ }
+
+ // This handler does not have [FromClient] so only the server can send it 
+ private void Handler(FlipResult message)
+ {
+
+     var rand = new Random();
+     bool IsHeads = rand.Next(2) == 0;
+
+     if (IsHeads)
+     {
+         this.currentStreak++;
+         this.state = CoinState.HEADS;
+     }
+     else
+     {
+         this.currentStreak = 0;
+         this.state = CoinState.TAILS;
+     }
+     if (this.currentStreak > this.longestStreak)
+     {
+         this.longestStreak = this.currentStreak;
+         this.Send(
+             CoinLeaderboardSO.MainSoid,
+             new CoinLeaderboardSO.SendScore
+             {
+                 Score = longestStreak,
+                 Username = username
+             }
+             );
+     }
+ }
 ```
 
-In the above code, the `CoinPlayerSO` would add to it's current streak of heads based on a random bool. During the rebuilding process, the non-deterministic nature of Random.Next() means isHeads could end up different. As a result `currentStreak` will have different values at different times. Instead you can accomplish the same thing by having the SO send itself the `isHeads` through an update:
+In the above code, the `CoinPlayerSO` would add to it's current streak of heads based on a random bool. During the rebuilding process, the non-deterministic nature of Random.Next() means isHeads could end up different. As a result `currentStreak` will have different values at different times. You will get a non-deterministic error if you try to use this code.
+
+Instead you can accomplish the same thing using `Message Hooks` (code run on the server before the the `SO` is processed).
 
 ```csharp
-public class Flip : ServerObjectMessage {}
-[FromClient]
-void Handler(Flip message)
-{
-    Random rand = new Random();
-    var isHeads = rand.Next(2) == 0;
-    Send(ID, new FlipResult { isHeads = isHeads });
-}
-public class FlipResult : ServerObjectMessage
-{
-    public bool isHeads;
-}
-void Handler(FlipResult message)
-{...}
+ public class FlipResult : ServerObjectMessage
+ {
+     public bool IsHeads { get; set; }
+ }
+ // All message handlers must leave the SO in a deterministic state
+ // If you generate random numbers, new object IDs, or GUIDs you
+ // can set them in the message before the handler using hooks.
+ [MessageHook(HookSecurity.SHARED_WITH_CLIENT)]
+ public static void CoinFlipHook(FlipResult msg)
+ {
+     var rand = new Random();
+     msg.IsHeads = rand.Next(2) == 0;
+ }
+
+ // This handler does not have [FromClient] so only the server can send it 
+ private void Handler(FlipResult message)
+ {
+     if (message.IsHeads)
+     {
+         this.currentStreak++;
+         this.state = CoinState.HEADS;
+     }
+     else
+     {
+         this.currentStreak = 0;
+         this.state = CoinState.TAILS;
+     }
+     if (this.currentStreak > this.longestStreak)
+     {
+         this.longestStreak = this.currentStreak;
+         this.Send(
+             CoinLeaderboardSO.MainSoid,
+             new CoinLeaderboardSO.SendScore
+             {
+                 Score = longestStreak,
+                 Username = username
+             }
+             );
+     }
+ }
 ```
 
 Now `currentStreak` is updated based on the message, and since the SOs are built by replaying the messages, everything works as intended. Other non-deterministic values can be dealt with in the same way.
