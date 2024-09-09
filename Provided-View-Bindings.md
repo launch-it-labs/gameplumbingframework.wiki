@@ -1,10 +1,7 @@
-`ViewBindings` are UI components you can add to game objects on the `Hierarchy`. Every `ViewBinding` has a `variable` field on the `Inspector` panel that allows you to bind into any variable managed by the `DataStore`.
+`ViewBindings` are UI components you can add to game objects on the `Hierarchy`. They have a `variable` field on the `Inspector` panel that allows you to bind into any variable managed by the `DataStore`. They are responsible for updating UI automatically when the `variable` value changes. 
 
-`ViewBindings` are responsible for updating UI automatically when the `variable` value changes. With the exception of `ListVB` all of the other `ViewBindings` expect `variable` to be cast-able to string.
+GPF comes packaged with many Example ViewBindings that you can re-use or edit.  You are suppose to build your own.  This section lists the Example ViewBindings that are provided by GPF.
 
-GPF comes packaged with many ViewBindings that you can re-use.  You can also build your own.  This section discusses the ViewBindings that are provided by GPF.
-
-Many `ViewBindings` requires another component to also be attached to the same `GameObject` because the `ViewBinding` will set the value of the component based on the `variable` field. We refer this as the "Companion" in the table below.
 
 ### ViewBindings Descriptions
 
@@ -48,6 +45,9 @@ Displays a list of objects. Maps properties of each item in list to a UI instanc
 
 ---
 
+Many `ViewBindings` requires another component to also be attached to the same `GameObject` because the `ViewBinding` will set the value of the component based on the `variable` field. We refer this as the "Companion" in the table below.
+
+
 | VB Name       | Companion                      |
 | ------------- | ------------------------------ |
 | ExampleTextVB        | UnityEngine.UI.Text            |
@@ -71,7 +71,7 @@ _Click the image below to watch a demonstration of how `SelectChildVB` manages t
 
 ### PropMapper
 
-To use `ExampleListVB`, you will need to add a `PropMapper` component to the GameObject `ExampleListVB` is added to. Adding `Propmapper` will make a copy of the the GameObjects child for every element of the collection passed through the `props` field .
+To use `ExampleListVB`, you will need to add a `PropMapper` component to the GameObject `ExampleListVB` is added to. Adding `Propmapper` will make a copy of the the GameObjects child for every element of the collection passed through the `props` field.
 
 For example, we might want to display certain fields for our "characters" in a menu, so we create a menu, add a `ExampleListVB` to it, and set the `variable` to "content.characters".
 
