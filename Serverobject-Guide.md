@@ -218,3 +218,9 @@ Instead you can accomplish the same thing using `Message Hooks` (code run on the
 ```
 
 Now `currentStreak` is updated based on the message, and since the SOs are built by replaying the messages, everything works as intended. Other non-deterministic values can be dealt with in the same way.
+
+Now that you understand ServerObject basics, it's a great time to go through the[Coin Flipper with Leaderboard project](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) to see it all in action.
+
+
+
+
