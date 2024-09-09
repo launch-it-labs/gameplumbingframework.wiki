@@ -49,7 +49,7 @@ LeaderboardSO->>PlayerSO:TopScores
 - The `LeaderboardSO` updates its dictionary of player scores and sends a list of the top scores back to the `PlayerSO`
 - The `PlayerSO` updates his local leaderboard data structure and that update is synced down to the client UI.
 
-We have an example of this interaction within the Coin starter project. Just run the `CoinTest` from Test Runner and right-click on open source code to see the code.
+We have an example of this interaction within the [Coin Flipper with Leaderboard project](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/). Just run the `CoinTest` from Test Runner and right-click on open source code to see the code.
 
 Messages are received and processed using handlers. Handlers are functions defined in your SO's with the name `Handler` that accept a `ServerObjectMessage` as a parameter.
 
