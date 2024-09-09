@@ -1,4 +1,6 @@
-In GPF, objects responsible for game-state are called `ServerObjects`. Although we provide many examples of `ServerObjects` (SOs), the strength of GPF is you get to design and build your own so you never find yourself held hostage to a third party's assumptions about how your game should work.
+In GPF, objects responsible for game-state are called `ServerObjects`. The magic of GPF is you write your ServerObject once, and GPF deploys it to the client and server and keeps it in sync for you in a high performance, scalable, low latency way, giving you server authority with out the headache.  
+
+Although we provide many examples of `ServerObjects` (SOs), the strength of GPF is you get to design and build your own so you never find yourself held hostage to a third party's assumptions about how your game should work.
 
 _Click the image below to watch the ServerObject Guide video on YouTube._
 [![Server Object Guide](https://img.youtube.com/vi/61h-qyAyz08/0.jpg)](https://www.youtube.com/watch?v=61h-qyAyz08)
