@@ -1,4 +1,4 @@
-You can also build your own `ViewBindings`.
+You can and should build your own `ViewBindings`.
 
 `ViewBindings` connect data in the `DataStore` to UI. There are a set of basic `ViewBindings` that are provided with GPF. The basic `ViewBindings` are very useful, however sometimes you will need UI for a data structure that there isn't an existing `ViewBinding` for, and it's in those instances where you will want to create your own.
 
