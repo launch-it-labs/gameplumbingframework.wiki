@@ -2,7 +2,7 @@ You can and should build your own `ViewBindings`.
 
 `ViewBindings` connect data in the `DataStore` to UI. There are a set of basic `ViewBindings` that are provided with GPF. The basic `ViewBindings` are very useful, however sometimes you will need UI for a data structure that there isn't an existing `ViewBinding` for, and it's in those instances where you will want to create your own.
 
-This guide walks you through `LeaderboardVB`, a custom `ViewBinding` included with the [Single-Player / Leaderboard Demo](http://localhost:8000/leaderboard_walkthrough). On first glance, it might not seem nessary to create a new `ViewBinding` since a leaderboard is just an a list of objects, and `ListVB` can already handle that. However, we chose to use an unorthadox data structure for the leaderboard, specifically
+This guide walks you through `LeaderboardVB`, a custom `ViewBinding` included with the [Coin Flipper with Leaderboard project](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough/) project. On first glance, it might not seem necessary to create a new `ViewBinding` since a leaderboard is just an a list of objects, and `ExampleListVB` can already handle that. However, we chose to use an unorthodox data structure for the leaderboard, specifically
 
 ```csharp
 Tuple<string, int>[]
