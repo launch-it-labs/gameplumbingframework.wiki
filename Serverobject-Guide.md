@@ -127,7 +127,7 @@ Please refer to [Message Pack’s documentation](https://github.com/msgpack/msgp
 
 There are 3 major constraints you need to be aware of as you develop your own SOs.
 
-1.They need to run the same way against a `.NET Standard` compiler as they do against a `.NET Core 3.1` compiler. This is because the server version is running in a .`NET Core 3.1` environment but we are syncing to the client by running the same updates against a client version of the SO. Fortunately, whenever you change an SO and come back to Unity, we automatically kick off the `.NET Core 3.1` compile so you will be able to catch any code that doesn’t compile in both environments.
+1.They need to run the same way against a `.NET Standard` compiler as they do against a `.NET Core` compiler. This is because the server version is running in a .`NET Core` environment but we are syncing to the client by running the same updates against a client version of the SO. Fortunately, whenever you change an SO and come back to Unity, we automatically kick off the `.NET Core` compile so you will be able to catch any code that doesn’t compile in both environments.
 
 2.Don’t use threading or `async` processing within the SO. This will not result in any performance gains as the SO runs in a highly virtualized container. You will be charged for all of the clock time it takes to run SO updates. To keep costs down, instead of an SO waiting for something to occur, think about ways you can make that occurrence send a message to your SO.
 
