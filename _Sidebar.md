@@ -10,8 +10,6 @@
 
 [Serverobject Guide](/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
 
-[Guide to Hooking Up UI](/launch-it-labs/gameplumbingframework/wiki/Guide-to-Hooking-Up-UI/)
-
 [Provided View Bindings](/launch-it-labs/gameplumbingframework/wiki/Provided-View-Bindings/)
 
 [Building View Bindings](/launch-it-labs/gameplumbingframework/wiki/Building-View-Bindings/)
