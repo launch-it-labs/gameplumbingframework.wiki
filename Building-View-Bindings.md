@@ -44,6 +44,8 @@ To use FlipButtonVB, the "flipping" field needs to be set to `coin.animations.fl
 
 The value for `coin.animations.flipping` is set with the following code.  Notice how the datastore allows us to separate code that visualizes state away from the code that determines state.
 
+Here is a snippet from CoinController.cs showing how the DataPath is setup.
+
 ```CoinController.cs
 [DataPaths]
 public class CoinDataPaths
@@ -55,6 +57,7 @@ public class CoinDataPaths
 }
 ```
 
+Here is a snippet from AnimationStateDetector.cs showing how the flipping variable is set.
 ```AnimationStateDetector.cs
 private void Update()
  {
