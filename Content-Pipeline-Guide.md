@@ -122,4 +122,4 @@ Here we are setting character to the automatically generated `CharacterSC` speci
 
 You can do the same thing on the client using `CC`(which stands for "Client Content") instead of `SC`.
 
-[Now learn how GPF streamlines tasking engineers with work here](https://github.com/launch-it-labs/gameplumbingframework/wiki/Guide-to-Feature-Tasking)
+[Go through our Hello Content Walkthrough to learn more](/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
