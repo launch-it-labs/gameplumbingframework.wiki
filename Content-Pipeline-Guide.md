@@ -1,12 +1,16 @@
-Often games engage players with new content in a way that does not require new features to be created. Games usually do this by giving game designers an easy interface with which they create content (e.g. like google spreadsheets). The content is then exported and usually loaded at run-time. Because of the dynamic nature of all of this, bad data inputted into the content creation tool is often the cause of bugs. Sometimes one off validations are added to the content creation tool to mitigate this, but because this is also a time-consuming process and most teams don't add nearly enough validations.
+Often games engage players with new content in a way that does not require new features to be created. Games usually do this by giving game designers an easy interface with which they create content (e.g. like google spreadsheets). The content is then exported to a format that the game can load. 
 
-The GPF has three significant advantages over the vast majority of content systems:
+We've created a best practices example of how to manage and ingest content.
+
+Because of content's dynamic nature, bad data inputted into the content creation tool is often the cause of bugs. Sometimes one off validations are added to the content creation tool to mitigate this, but because this is also a time-consuming process and most teams don't add nearly enough validations.
+
+Our best practice example has three significant advantages over the vast majority of content systems:
 
 1. Instead of using one-off validations, our validation script knows how to validate every type of value that we support based on its type.
 
 2. Instead of loading an external file at run-time, we generate compiled code so dependence on content is strongly typed.
 
-3. Content is automatically placed in our `Data Store` making it accessible for our UI / `ViewBinding` system to leverage without.
+3. Content is automatically placed in our `DataStore` making it accessible for our UI / `ViewBinding` system to leverage without.
 
 <center>
 <Video videoTitle="content_guide" youtubeID="ORHyJppXnCw" />
@@ -16,10 +20,10 @@ The GPF has three significant advantages over the vast majority of content syste
 
 Our content pipeline can be broken down into the following phases:
 
-```mermaid
-graph LR
-    id1([1. Setup Spreadsheet]) --> id2([2. Add To Spreadsheet]) --> id3([3. Export/Import]) --> id4([4. Integrate Code])
-```
+1. Setup Spreadsheet
+2. Add To Spreadsheet
+3. Export/Import
+4. Integrate Code
 
 ### Setup Spreadsheet
 
