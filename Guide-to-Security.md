@@ -68,6 +68,6 @@ public class CoinPlayerSO : ServerObject
 
 ### OAuth
 
-It is highly recommended that you leverage GPF's OAuth integration.
+GPF integrates with OAuth so data is properly encrypted.
 
 [Now check out our Rock Paper Scissors walkthrough to learn how to build a and integrate with a matchmaker and multiple players](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
