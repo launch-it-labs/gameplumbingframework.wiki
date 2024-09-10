@@ -3,7 +3,7 @@ GFP streamlines the process of building features. It emphasizes testability and 
 1. Design SOs
 2. Develop SOs
 3. Test SOs
-4. Hook Up UI
+4. Hook Up UI (View Bindings)
 5. Test Feature
 
 | Phase                        | Resource  | Description                                                                                                                                                                                                                                                                                                                                                                                             |
