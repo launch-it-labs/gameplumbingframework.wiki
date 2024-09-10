@@ -1,4 +1,6 @@
-GFP streamlines the process of building features. It emphasizes testability and enforces a clean separation between state and view. The sequence of steps below provides guidance for breaking up a feature into tasks.
+GFP streamlines the process of building features. It emphasizes testability and enforces a clean separation between state and view. 
+
+The sequence of steps below provides guidance for breaking up a feature into tasks.
 
 1. Design SOs
 2. Develop SOs
