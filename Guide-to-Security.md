@@ -6,17 +6,16 @@ By default, `ServerObject Handlers` will not receive messages from Clients (so t
 
 By default, `ServerObject` state can not be accessed by a client; however, you can give clients access to state with the `[Syncable]` attribute.
 
-The `ServerObject` below is an example of `[Syncable]` and provides a few examples of `[FromClient]`:
+The `ServerObject` below is an example of `[Syncable]` and provides an example of `[FromClient]`:
 
 ```csharp
-[DataStorePath("sync.coin_players")]
 [Syncable]
 [Register("coin_player")]
 public class CoinPlayerSO : ServerObject
 {
+    // Set the time it takes to flip a coin (in seconds)
+    // Because this value is in the SO, it can be enforced by the server
     public const int FLIP_SECONDS = 1;
-
-    public override SOID ID { get; set; }
 
     public enum CoinState
     {
@@ -32,96 +31,43 @@ public class CoinPlayerSO : ServerObject
 
     public string username = "Anonymous";
 
-    public Tuple<string,int>[] leaderboard;
-
     public class SetUsername : ServerObjectMessage
     {
-        public string username;
+        public string Username { get; set; }
     }
     [FromClient] // <- [FromClient] allows a user to send this type of message
-    void Handler(SetUsername message)
+    private void Handler(SetUsername message)
     {
-        username = message.username;
-        Send(
-            Registry.GetId<CoinLeaderboardSO>("0"),
-            new CoinLeaderboardSO.SendScore {
-                score = longestStreak,
-                username = username }
+        this.username = message.Username;
+        // Update our user name on the leaderboard
+        this.Send(
+            CoinLeaderboardSO.MainSoid,
+            new CoinLeaderboardSO.SendScore
+            {
+                Score = longestStreak,
+                Username = username
+            }
             );
     }
 
-    public class Flip : ServerObjectMessage {}
+    public class Flip : ServerObjectMessage { }
     [FromClient] // <- [FromClient] allows a user to send this type of message
-    void Handler(Flip message)
+    private void Handler(Flip message)
     {
-        if (state != CoinState.FLIPPING)
+        // To prevent bad actors from from flipping faster than the flip time
+        // we keep track of the coin state, and don't allow simultaneous flips
+        if (this.state != CoinState.FLIPPING)
         {
-            state = CoinState.FLIPPING;
-            Random rand = new Random();
-            var isHeads = rand.Next(2) == 0;
-            Send(ID, new FlipResult { isHeads = isHeads }, FLIP_SECONDS);
+            this.state = CoinState.FLIPPING;
+
+            // Send the result of the flip to ourselves after a delay
+            this.Send(this.Id, new FlipResult(), FLIP_SECONDS);
         }
     }
-
-    public class GetTopScores : ServerObjectMessage { }
-    [FromClient] // <- [FromClient] allows a user to send this type of message
-    void Handler(GetTopScores message)
-    {
-        Send(
-            Registry.GetId<CoinLeaderboardSO>("0"),
-            new CoinLeaderboardSO.GetTopScores()
-            );
-    }
-
-    public class FlipResult : ServerObjectMessage
-    {
-        public bool isHeads;
-    }
-    // This handler does not have [FromClient] so only the server can send it
-    void Handler(FlipResult message)
-    {
-        if (message.isHeads)
-        {
-            currentStreak++;
-            state = CoinState.HEADS;
-        }
-        else
-        {
-            currentStreak = 0;
-            state = CoinState.TAILS;
-        }
-        if (currentStreak > longestStreak)
-        {
-            longestStreak = currentStreak;
-            Send(
-                Registry.GetId<CoinLeaderboardSO>("0"),
-                new CoinLeaderboardSO.SendScore {
-                    score = longestStreak,
-                    username = username }
-                );
-        }
-    }
-
-    // This handler does not have [FromClient] so only the server can send it
-    void Handler(CoinLeaderboardSO.TopScores message)
-    {
-        leaderboard = message.scores;
-    }
-
-    public override string ToString()
-    {
-        string s = $"CoinPlayer: {username} currentStreak: {currentStreak} currentStreak: {longestStreak}";
-        return s;
-    }
-}
 ```
-
-### Encrypted IDs.
-
-Using encrypted IDs, Client's are prevented from accessing an SO (either syncing to it or messaging it) unless the Client have a direct knowledge of that SO's ID. For example, if a client recieves an authenticated ID for it's `PlayerSO`, it can access that SO, but if it learns of a `PlayerSO's` ID from a `LeaderboardSO` or `LobbySO`, it will not be able to use that ID to access the playerSO.
 
 ### OAuth
 
-While EncryptedIDs provide an out of the box minimal layer of security, it is highly recommended that you leverage GPF's OAuth integration.
+It is highly recommended that you leverage GPF's OAuth integration.
 
 [Now check out our Rock Paper Scissors walkthrough to learn how to build a and integrate with a matchmaker and multiple players](https://github.com/launch-it-labs/gameplumbingframework/wiki/Rock-Paper-Scissors-with-Matchmaker-Walkthrough/)
