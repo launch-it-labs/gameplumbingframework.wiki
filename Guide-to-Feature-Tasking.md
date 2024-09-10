@@ -1,15 +1,10 @@
 GFP streamlines the process of building features. It emphasizes testability and enforces a clean separation between state and view. The sequence of steps below provides guidance for breaking up a feature into tasks.
 
-<br/>
-<br/>
-
-```mermaid
-graph LR
-    id1([1. Design SOs]) --> id2([2. Develop SOs]) --> id3([3. Test SOs]) --> id4([4. Hook Up UI]) --> id5([5. Test Feature])
-
-```
-
-<br/>
+1. Design SOs
+2. Develop SOs
+3. Test SOs
+4. Hook Up UI
+5. Test Feature
 
 | Phase                        | Resource  | Description                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
