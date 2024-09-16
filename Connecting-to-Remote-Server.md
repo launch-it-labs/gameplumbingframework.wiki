@@ -17,7 +17,7 @@ To enable remote backend deployment on AWS, install these tools:
 
 ## 3. Set Up Your AWS Account
 
-We use AWS to streamline development backend deployment. This setup is for development only; for production, we recommend Docker containers.
+We use AWS to streamline development backend deployment. This setup is for development only; (production can use Docker containers and be hosted anywhere).
 
 ### 3.1 Create an IAM User
 
