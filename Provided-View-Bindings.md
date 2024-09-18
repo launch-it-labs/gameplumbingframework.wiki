@@ -61,6 +61,8 @@ Many `ViewBindings` requires another component to also be attached to the same `
 
 _Click the image below to watch a demonstration of how `TextVB`, `AnimationVB` and `TextInputVB` are used to create our `CoinFlipper / Leaderboard` Demo Scene._
 
+<!--
+@TODO Update videos
 [![CoinFlipper UI](https://img.youtube.com/vi/XzPUo1-S0mc/0.jpg)](https://www.youtube.com/watch?v=XzPUo1-S0mc)
 
 _Click the image below to watch a demonstration of how `ListVB`, `ImageVB`, and `SelectChildVB` are used to create our `Hello Content` Demo Scene._
@@ -68,6 +70,7 @@ _Click the image below to watch a demonstration of how `ListVB`, `ImageVB`, and 
 
 _Click the image below to watch a demonstration of how `SelectChildVB` manages the states and state transitions for our `Matchmaker` Demo._
 [![SelectChildVB](https://img.youtube.com/vi/H6fzEYycHzA/0.jpg)](https://www.youtube.com/watch?v=H6fzEYycHzA)
+-->
 
 ### PropMapper
 
