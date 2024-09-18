@@ -119,9 +119,11 @@ If you turn on the inspector panel, you will notice that the `Canvas.GameStates 
 
 This video demonstrates how `SelectChildVB` is used to display states and state transitions:
 
+<!--
+@TODO Update videos
 _Click the image below to watch the SelectChildVB tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/H6fzEYycHzA/0.jpg)](https://www.youtube.com/watch?v=H6fzEYycHzA)
-
+-->
 
 You will also notice components have events that reference `MatchController` functions for example:
 
