@@ -1,7 +1,10 @@
 Now that our SO works, the next step is to hook it's data up to UI.
 
+<!--
+@TODO: Update Video
 _Click the image below to watch the Helloworld part 3video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/6vubN8K97sA/0.jpg)](https://www.youtube.com/watch?v=6vubN8K97sA)
+-->
 
 ### Singleton SOs
 One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO.
