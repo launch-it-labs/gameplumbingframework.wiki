@@ -23,21 +23,20 @@ _Click the image below to watch the ServerObject primer video on YouTube._
 ##### Notice that:
 
 ```csharp
-Assert.Greater(SC.characters.Count, 0);
+Assert.Greater(contentSO.Sheets[ContentSchema.CONFIG_SHEET].Ids.Count, 0);
 ```
 
-- Here `SC` allows us to access spreadsheet data in a hardcoded way. `SC` stands
-  for "ServerContent" and only gives you access to fields with types that start with dollar sign on the spreadsheet.
+- Here `contentSO.Sheets` allows us to access spreadsheet data in a hardcoded way.
 
 ```csharp
-foreach (var character in SC.characters)
-{
-    var id = character.Key;
+    var charIds = datastore.Get<List<string>>($"{HCDataPaths.CONTENT}.{ContentSchema.CHARACTER_SHEET}");
+    Assert.Greater(charIds.Count, 0);
+    foreach (var id in charIds)
+    {
+        await syncer.SendWait(helloSO, new HelloContentUserSO.SelectCharacter { id = id });
 
-    await syncer.SendWait(helloSO, new HelloContentSO.SelectCharacter { id = id });
-
-    Assert.AreEqual(helloSO.character.id, id);
-}
+        Assert.AreEqual(helloSO.characterId, id);
+    }
 ```
 
 - Here we are simply setting `helloSO` to every possible character and confirming that it get's set.
