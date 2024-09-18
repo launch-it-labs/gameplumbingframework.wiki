@@ -1,8 +1,10 @@
 This article documents the code that runs the `Hello Content` project which illustrates the GPF's content pipeline.
 
+<!--
+@TODO: Update Video
 _Click the image below to watch the ServerObject primer video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/oPSLufB5s7E/0.jpg)](https://www.youtube.com/watch?v=oPSLufB5s7E)
-
+-->
 [Download Hello Content Project](https://downloads.gameplumbers.com/HelloContent.zip)
 
 ### Explore the spreadsheet.
