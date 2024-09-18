@@ -1,7 +1,10 @@
 `Coin Flipper` is a single-player demonstration where the player's longest streak of flipping 'heads' is sent up to the leaderboard. This article documents the engineering behind `Coin Flipper`.
 
+<!--
+@TODO: Update Video
 _Click the image below to watch the Coin Flipper with Leaderboard tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/RKr5NuMiBSs/0.jpg)](https://www.youtube.com/watch?v=RKr5NuMiBSs)
+-->
 
 [Download Coin Flipper Project](https://downloads.gameplumbers.com/Coin.zip)       
 
