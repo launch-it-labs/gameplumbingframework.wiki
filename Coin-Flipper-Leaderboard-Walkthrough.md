@@ -75,8 +75,10 @@ Open the Heirarchy for the `Coin` scene in the `Assets/` folder and notice the `
 
 ### Let's look at ViewBindings on the the Hierarchy
 
+<!--
 _Click the image below to watch the Leaderboard UI tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/XzPUo1-S0mc/0.jpg)](https://www.youtube.com/watch?v=XzPUo1-S0mc)
+-->
 
 ![Coin Scene Hierarchy](https://docs.gameplumbers.com/images/coin_scene_hierarchy.png)
 
