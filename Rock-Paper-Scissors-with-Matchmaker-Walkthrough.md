@@ -1,7 +1,10 @@
 This article documents the code that runs the `Matchmaker` project demonstrating how to create a matchmaker and Rock-Paper-Scissors match using `GPF`.
 
+<!--
+@TODO Update videos
 _Click the image below to watch the Rock Paper Scissors with Matchmaker tutorial video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/4oxq-S-HSt0/0.jpg)](https://www.youtube.com/watch?v=4oxq-S-HSt0)
+-->
 
 [Download Matchmaker Project](https://downloads.gameplumbers.com/Matchmaker.zip)  
 
