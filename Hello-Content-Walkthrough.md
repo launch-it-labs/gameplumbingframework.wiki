@@ -73,7 +73,7 @@ and notice the `Controller` `GameObject` has a script attached to it called `Hel
 1. Creates a `Syncer`, which provides
    - The ability to sync UI to SOs
    - The ability to send messages to SOs.
-2. Adds an alias to the `DataStore` (`hc_player`) so the `HelloContentSO` state can be easily referenced by the UI ([See Hooking Up UI](/hooking_up_ui))
+2. Adds an alias to the `DataStore` (`hc_player`) so the `HelloContentSO` state can be easily referenced by the UI ([See Hooking Up UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-2:-Hooking-up-UI/))
 3. Supports buttons that set the language and character.
 
 ### Let's look at ViewBindings on the the Hierarchy
