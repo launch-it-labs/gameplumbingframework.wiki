@@ -1,7 +1,10 @@
 In this tutorial, we will create a `ServerObject` (or SO for short) called `HelloSO` whose state is simply a string field called `greeting`. The client will send a message with the word "World" up to `HelloSO`, and as a result our UI will automatically update to say "Hello World".
 
+<!--
+@TODO Update video
 _Click the image below to watch the Hello World part 1 video on YouTube._
 [![Server Development Video](https://img.youtube.com/vi/m7wiJUTi9OI/0.jpg)](https://www.youtube.com/watch?v=m7wiJUTi9OI)
+-->
 
 ### Getting Started
 
