@@ -18,7 +18,7 @@ _Click the image below to watch the ServerObject primer video on YouTube._
 1. Change the project to `Simulated` mode in `Unity Editor -> GFP -> Settings -> Backend Type`
 2. Open Test Runner `Unity Editor -> Window -> General -> Test Runner`
 3. Run `HelloContentTest`, see it turn Green.
-4. Right Click on `Test` and open the source code.
+4. Look at the `HelloContentTest.cs` source code
 
 ##### Notice that:
 
