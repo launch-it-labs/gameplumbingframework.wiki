@@ -10,7 +10,7 @@ _Click the image below to watch the Hello World part 1 video on YouTube._
 
 1. Create a new Unity Project
 2. Add the folder "ServerObjects" under Assets
-3. Download and double click the GPF Starter Package and install all components.](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
+3. Download and double click the [GPF Starter Package and install all components.](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
 4. Navigate to `Edit->Project Settings->Game Plumbing Framework` and set `Project Path` to `\ServerObjects` using the file browser.<br/>
 
 ### Write SO
