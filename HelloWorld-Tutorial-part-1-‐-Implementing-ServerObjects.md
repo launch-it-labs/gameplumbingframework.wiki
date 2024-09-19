@@ -229,4 +229,4 @@ Now you will need to follow these instructions to set it up so we can deploy to 
 <center><h2>
     Congratulations! You've just built and deployed a ServerObject.</h2></center>
 
-[Now go to Part 2 to hook up the UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial:-part-2:-Hooking-up-UI/)
+[Now go to Part 2 to hook up the UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-2-‐-Hooking-up-UI/)
