@@ -1,7 +1,7 @@
-# Hello World Tutorial
-[1 - Implementing ServerObjects](/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1-%E2%80%90-Implementing-ServerObjects)
+# Quick Start
+[1 - part 1](/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1-%E2%80%90-Implementing-ServerObjects)
 
-[2 - Hooking up UI](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-2-‐-Hooking-up-UI/)
+[2 - part 2](/launch-it-labs/gameplumbingframework/wiki/Hello-World-Tutorial-part-2-‐-Hooking-up-UI/)
 
 # Guides
 [Connecting with Remote Server](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
