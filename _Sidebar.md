@@ -36,7 +36,7 @@
 
 [ServerObjectTest Code Doc](/launch-it-labs/gameplumbingframework/wiki/ServerObjectTest-Code-Doc/)
 
-[API Reference] (https://launch-it-labs.github.io/gameplumbingframework/)
+[API Reference](https://launch-it-labs.github.io/gameplumbingframework/)
 
 # Links
 [Project Downloads](/launch-it-labs/gameplumbingframework/wiki/Downloads/)
