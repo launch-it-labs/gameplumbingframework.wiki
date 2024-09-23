@@ -29,10 +29,9 @@
 
 [Hello Content](/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
 
-# Code Docs
+# Links
 [API Reference](https://launch-it-labs.github.io/gameplumbingframework/api/index.html)
 
-# Links
 [Project Downloads](/launch-it-labs/gameplumbingframework/wiki/Downloads/)
 
 [Contact](/launch-it-labs/gameplumbingframework/wiki/Contact/)
