@@ -30,12 +30,6 @@
 [Hello Content](/launch-it-labs/gameplumbingframework/wiki/Hello-Content-Walkthrough/)
 
 # Code Docs
-[Syncer Code Doc](/launch-it-labs/gameplumbingframework/wiki/Syncer-Code-Doc/)
-
-[DataStore Code Doc](/launch-it-labs/gameplumbingframework/wiki/DataStore-Code-Doc/)
-
-[ServerObjectTest Code Doc](/launch-it-labs/gameplumbingframework/wiki/ServerObjectTest-Code-Doc/)
-
 [API Reference](https://launch-it-labs.github.io/gameplumbingframework/api/index.html)
 
 # Links
