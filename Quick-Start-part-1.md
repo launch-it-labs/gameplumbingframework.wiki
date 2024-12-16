@@ -125,10 +125,15 @@ We've now used Unity's `Test Runner` to setup the two types of tests that GPF su
 ### Developing HelloSO
 
 To run the test:
+
 1. Navigate to `GPF -> Project Settings` and set the `Backend Type` to `Simulated`.
+
 2.Open Test Runner in the Unity Editor by clicking on `Window> General  > TestRunner`.
+
 3.Right Click on `HelloWorldSOUnit` inside of Test Runner and select `Run`.<br/>
+
 4.Observe that the test fails with the message.
+
 
 ```
 System.Exception : You need to register type ServerObjects.HelloSO with the [Register()] attribute
