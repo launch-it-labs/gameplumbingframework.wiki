@@ -116,6 +116,8 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 <center><h2>Congratulations! You are syncing data from a remote computer all the way into your UI.</h2></center>
 
 ### Learn More
+Check out the [Coin Flipper/ Leaderboard Walkthrough](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough) to go through a working project.
+ 
 [Learn more about the View Bindings we provide here](/launch-it-labs/gameplumbingframework/wiki/Provided-View-Bindings/)
 
 [Learn more about ServerObjects here](/launch-it-labs/gameplumbingframework/wiki/Serverobject-Guide/)
