@@ -161,7 +161,7 @@ Expected: "Hello World"
   But was:  "What's your name?"
 ```
 
-9.This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 14 of `HelloSO` that looks like this:
+9. This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 14 of `HelloSO` that looks like this:
 
 ```csharp
 void Handler(MyNameIs message)
