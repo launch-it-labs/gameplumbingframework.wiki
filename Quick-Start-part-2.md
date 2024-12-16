@@ -115,6 +115,8 @@ Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObje
 
 <center><h2>Congratulations! You are syncing data from a remote computer all the way into your UI.</h2></center>
 
+If you were in the middle of the quick start, you may now continue to [Part 2 to hook up the UI](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
+
 ### Learn More
 Check out the [Coin Flipper/ Leaderboard Walkthrough](/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough) to go through a working project.
  
