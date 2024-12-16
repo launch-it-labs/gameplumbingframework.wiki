@@ -201,4 +201,4 @@ Finally, GPF handles deployment for you by including a stack management panel fr
 
 [Component Overview](/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
 
-[Get Started Now!](/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1-%E2%80%90-Implementing-ServerObjects/)
+[Quick Start](/launch-it-labs/gameplumbingframework/wiki/HelloWorld-Tutorial-part-1-%E2%80%90-Implementing-ServerObjects/)
