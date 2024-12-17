@@ -174,7 +174,7 @@ void Handler(MyNameIs message)
 Syncer.GetServerObject Trying to sync not non-Syncable: hello/wPCpG8wXg99Y-59ZXbUOD3ftuf6EwJCQqBkCy2pvDMQ_ with type HelloSO
 ```
 
-This occurs because on line 18 we called this code
+This occurs because on line 21 we called this code
 
 ```csharp
 await syncer.Sync(helloSOID)
@@ -183,8 +183,6 @@ await syncer.Sync(helloSOID)
 11. Here we are attempting to sync to a `HelloSO`. By default, the client can not sync to SOs. Enable this functionality by adding the `[Syncable]` attribute to the class, so it now looks like this:
 
 ```csharp
-namespace HelloWorld.SOs
-{
     [Syncable]
     [Register("hello")]
     public class HelloSO : ServerObject
@@ -198,8 +196,8 @@ namespace HelloWorld.SOs
     using GPF.ServerObjects;
 
     [DataStorePath("sync.hellos")]
-    [Register("hello")]
     [Syncable]
+    [Register("hello")]
     public class HelloSO : ServerObject
     {
         public string greeting = "What's your name?";
