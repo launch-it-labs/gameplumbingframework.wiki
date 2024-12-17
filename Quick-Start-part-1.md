@@ -138,11 +138,9 @@ To run the test:
 System.Exception : You need to register type ServerObjects.HelloSO with the [Register()] attribute
 ```
 
-5.Every `ServerObject` needs to be registered with a string that allows the system to associate IDs to Server Objects. Let's insert a line to do that on line 7 of `HelloSO.cs` so it looks like this:
+5.Every `ServerObject` needs to be registered with a string that allows the system to associate IDs to Server Objects. Let's insert a line to do that on line 6 of `HelloSO.cs` so it looks like this:
 
 ```csharp
-namespace HelloWorld.SOs
-{
     [Register("hello")]
     public class HelloSO : ServerObject
 ```
@@ -161,7 +159,7 @@ Expected: "Hello World"
   But was:  "What's your name?"
 ```
 
-9. This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 14 of `HelloSO` that looks like this:
+9. This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 19 of `HelloSO` that looks like this:
 
 ```csharp
 void Handler(MyNameIs message)
@@ -170,7 +168,7 @@ void Handler(MyNameIs message)
 }
 ```
 
-10. Now re-run the test and observe that the test is green/passing.  However, remember that Unit Tests don't use to much of game plumbing framework, and really just test the game logic within an SO.  We need to try an actual ServerObject Test.
+10. Now re-run the test and observe that the test is green/passing.  However, remember that Unit Tests don't use to much of game plumbing framework, and really just test the game logic within an SO.  We need to try an actual ServerObject Test. Right click on HelloWorldTest and click Run.
 
 ```
 Syncer.GetServerObject Trying to sync not non-Syncable: hello/wPCpG8wXg99Y-59ZXbUOD3ftuf6EwJCQqBkCy2pvDMQ_ with type HelloSO
