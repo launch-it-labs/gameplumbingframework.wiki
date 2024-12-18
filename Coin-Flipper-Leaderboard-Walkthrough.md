@@ -12,9 +12,8 @@ _Click the image below to watch the Coin Flipper with Leaderboard tutorial video
 
 1. Change the project to `Simulated` mode in `Unity Editor -> GPF -> Settings -> Backend Type`
 2. Open Test Runner `Unity Editor -> Window -> General -> Test Runner`
-3. Run `HellContentTest`, see it turn Green.
-4. Run `CoinTest`, see it turn Green.
-5. Right Click on `CoinTest` and open the source code.
+3. Run `CoinTest`, see it turn Green.
+4. Right Click on `CoinTest` and open the source code.
 
 ##### Notice that:
 
