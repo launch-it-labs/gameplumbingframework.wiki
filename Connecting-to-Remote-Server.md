@@ -51,7 +51,8 @@ In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles lo
 ## 6. Deploy It!
 Under stack manager click `Deploy New` to deploy a new stack.
 - You will need to select a region and come up with a stack name.
-- You need to "Use DNS" as not using DNS is no longer supported, meaning you need a domain name with a certificate.  [Here is how](https://www.youtube.com/watch?v=vTKGTy6vCSA)  
+- The simplest way is to not "Use DNS".  
+- If you have a domain and certificate setup, you can "Use DNS" and select the domain.  [Here is how to setup a domain and certificate](https://www.youtube.com/watch?v=vTKGTy6vCSA)  
 
 This process takes 3-5 minutes. Verify the deployment in your AWS console under `CloudFormation`.
 
