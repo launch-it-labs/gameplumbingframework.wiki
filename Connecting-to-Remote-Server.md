@@ -7,7 +7,7 @@
 3. Download and double click the GPF Starter Package to install it.  Install all components. ](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
 
 ## 2. Install Required Tools
-
+Close Unity. Restart your machine after installation.
 To enable remote backend deployment on AWS, install these tools:
 
 | Tool         | Verification Command | Required Version | Install Link |
