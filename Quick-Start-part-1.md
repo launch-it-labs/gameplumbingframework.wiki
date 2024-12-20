@@ -234,7 +234,7 @@ Now you will need to follow these instructions to set it up so we can deploy to 
 
 [Now go to Part 2 to hook up the UI](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
 
-<br />
+<br>
 ### Troubleshooting
 * Error: 
 
