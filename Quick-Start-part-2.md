@@ -57,7 +57,7 @@ private HelloSO helloSO;
 
 Notice that, inside of `SendName`, we are now using `Syncer.Send` instead of await `Syncer.SendWait`. The difference being, in the test we needed to know the message had been sent and processed before we could evaluate the Assert on the next line, however in this case we can just fire and forgot.
 
-7.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will sync every SO's field values into the `DataStore`.  To set that up add this alias class inside of HelloWorldController.
+7.The main instance of `DataStore` is a global place for data to go to. Putting data here not only makes it accessible anywhere in your application, it allows our `ViewBindings` to bind to those values. `Syncer` will sync every SO's field values into the `DataStore`.  To set that up add this alias class inside of the HelloWorldController class.
 ```
     [DataPaths]
     public class HWDataPaths
