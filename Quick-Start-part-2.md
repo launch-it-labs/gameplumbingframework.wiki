@@ -7,7 +7,7 @@ _Click the image below to watch the Helloworld part 3video on YouTube._
 -->
 
 ### Singleton SOs
-One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO.
+One problem that was not solved in the tests is that we want to use a single instance of HelloSO.  We can make that straightforward just by adding this line to HelloSO (as line 10).
 ```
 public static readonly SOID<HelloSO> Main = new("main");
 ```
