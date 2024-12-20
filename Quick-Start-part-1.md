@@ -237,22 +237,17 @@ Now you will need to follow these instructions to set it up so we can deploy to 
 ### Troubleshooting
 * Error: 
 
-`Game Plumbing Framework Server Library Failed to Build
-`
-`Stage: Scanner ServerObjectFolder for class definitions
-`
-`Output:`
-
+`Game Plumbing Framework Server Library Failed to Build`\
+`Stage: Scanner ServerObjectFolder for class definitions`\
+`Output:`\
 `C:\Users\samli\GPFTestDec2024\Temp\GPFClassScanner\Program.csproj : error NU1101: Unable to find package MsgPack.Cli. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages`
 
 Solution:
 
 In the terminal, run:
 
-`dotnet nuget list source
-`
-`dotnet nuget add source https://api.nuget.org/v3/index.json --name [nuget.org](http://nuget.org/)
-`
+`dotnet nuget list source`\
+`dotnet nuget add source https://api.nuget.org/v3/index.json --name [nuget.org](http://nuget.org/)`\
 `dotnet restore`
 
 Note: You might need to restart Unity for changes to take effect.
