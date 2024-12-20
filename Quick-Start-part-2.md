@@ -45,7 +45,7 @@ private HelloSO helloSO;
     }
 ```
 
-6.Add the following function to HelloWorldControllerso we can handle the "Send" button click:
+6.Add the following function to HelloWorldController so we can handle the "Send" button click:
 
 ```csharp
     public void SendName()
