@@ -27,7 +27,7 @@ namespace HelloWorld.SOs
 {
     using GPF.ServerObjects;
 
-    [DataStorePath("sync.hellos")]
+    [DataStorePath("sync.hello")]
     public class HelloSO : ServerObject
     {
         public string greeting = "What's your name?";
@@ -195,7 +195,7 @@ namespace HelloWorld.SOs
 {
     using GPF.ServerObjects;
 
-    [DataStorePath("sync.hellos")]
+    [DataStorePath("sync.hello")]
     [Syncable]
     [Register("hello")]
     public class HelloSO : ServerObject
