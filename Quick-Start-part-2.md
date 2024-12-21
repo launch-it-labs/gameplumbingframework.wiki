@@ -97,7 +97,7 @@ You should have an error that says `Client version does not match.`.  This is be
 
 Within the `Hierarchy` window, select the `HelloWorld` Scene and click `GameObject -> UI-> Canvas` to add a `Canvas`, name it "Canvas"
 
-2.Within the `Hierarchy` window, select the `Canvas` click `GameObject -> UI-> Legacy -> Text` and name it `greeting_txt`. Set the `Text` field to "Hello Default" to help us confirm our `VeiwBinding` properly takes control of `greeting_txt`.
+2.Within the `Hierarchy` window, select the `Canvas` click `GameObject -> UI-> Legacy -> Text` and name it `greeting_txt`. Set the `Text` field to "Hello Default" to help us confirm our `ViewBinding` properly takes control of `greeting_txt`.
 
 3.Attach `Example Text VB` Component to `greeting_txt`. This is a `ViewBinding` that comes with `GPF` that allows us to sync SO state to UI.
 
