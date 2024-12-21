@@ -72,7 +72,7 @@ Notice that, inside of `SendName`, we are now using `Syncer.Send` instead of awa
  this.syncer.Alias(this.helloSO, HWDataPaths.HELLO);
 ```
 
-9. Go back to `HelloSO` inside of `ServerObjects` and add this attribute to the top of the class, so `this.helloSO` get's a home inside of the data store.
+9. Go back to `HelloSO` inside of `ServerObjects` and add this attribute, if it's not already there, to the top of the class, so `this.helloSO` gets a home inside of the data store.
 
 ```csharp
 [DataStorePath("sync.hello")]
