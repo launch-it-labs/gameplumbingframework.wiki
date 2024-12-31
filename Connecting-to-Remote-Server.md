@@ -37,7 +37,7 @@ We use AWS to streamline development backend deployment. This setup is for devel
 
 ### 3.4 Configure AWS CLI
 - **Configure CLI**: Run `aws configure --profile gpf_cli` in your terminal, input your access keys, choose a default region, and set the output format.
-- **Verify Configuration**: Test with ` aws s3 ls --profile gpf_cli` to ensure proper configuration.
+- **Verify Configuration**: Test with `aws iam list-attached-user-policies --profile gpf_cli` to ensure proper configuration.
 
 ## 4. Register Your AWS Account ID
 
