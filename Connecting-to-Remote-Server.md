@@ -36,7 +36,13 @@ We use AWS to streamline development backend deployment. This setup is for devel
 - **Store Keys Securely**: Keep the Access Key ID and Secret Access Key safe; they cannot be retrieved later.
 
 ### 3.4 Configure AWS CLI
-- **Configure CLI**: Run `aws configure --profile gpf_cli` in your terminal, input your access keys, choose a default region, and set the output format.
+- **Configure CLI**: Run `aws configure --profile gpf_cli` in your terminal, input your access keys, choose a default region to whichever region is closest to you, and set the output format to `json`.
+
+Common `region` choices based on location:
+North America: us-east-1 (Virginia) or us-west-2 (Oregon)
+Europe: eu-west-1 (Ireland) or eu-central-1 (Frankfurt)
+Asia Pacific: ap-northeast-1 (Tokyo) or ap-southeast-1 (Singapore)
+
 - **Verify Configuration**: Test with `aws iam list-attached-user-policies --profile gpf_cli` to ensure proper configuration.
 
 ## 4. Register Your AWS Account ID
