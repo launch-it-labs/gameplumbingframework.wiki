@@ -68,6 +68,10 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 
 [Learn about configuring future deployments here.](/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations)
 
+### Deactivate
+Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  You can reactivate deactivated stacks quickly.  If you change Server Object code though, you should do a full redeploy.
+
+
 ## 7. Run Unit Tests Remotely
 
 - **Set Backend**: Go to `GPF -> Settings` and switch `Backend Type` to `Fargate`. Under stack choose the stack you just deployed
