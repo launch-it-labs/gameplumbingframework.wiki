@@ -162,13 +162,13 @@ Expected: "Hello World"
 9. This Exception is being thrown because we haven't implemented the logic to set greetings yet. Make the `Handler` on line 19 of `HelloSO` that looks like this:
 
 ```csharp
-void Handler(MyNameIs message)
+private void Handler(MyNameIs message)
 {
     greeting = "Hello " + message.name;
 }
 ```
 
-10. Now re-run the test and observe that the test is green/passing.  However, remember that Unit Tests don't use to much of game plumbing framework, and really just test the game logic within an SO.  We need to try an actual ServerObject Test. Right click on HelloWorldTest and click Run.
+10. Now re-run the test and observe that the test is green/passing.  However, remember that Unit Tests don't use much of game plumbing framework, and really just test the game logic within an SO.  We need to try an actual ServerObject Test. Right click on HelloWorldTest and click Run.
 
 ```
 Syncer.GetServerObject Trying to sync not non-Syncable: hello/wPCpG8wXg99Y-59ZXbUOD3ftuf6EwJCQqBkCy2pvDMQ_ with type HelloSO
