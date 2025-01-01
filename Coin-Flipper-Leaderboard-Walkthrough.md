@@ -62,7 +62,7 @@ Now let's actually play the game.
 
 At this point we should understand how state is determined and how the game looks, but now lets look at how the `SO's` are hooked up to UI.
 
-Open the Heirarchy for the `Coin` scene in the `Assets/` folder and notice the `Controller` GameObject has a script attached to it called `CoinController.cs` (`/Assets/Scripts`). Open that.
+Open the Hierarchy for the `Coin` scene in the `Assets/` folder and notice the `Controller` GameObject has a script attached to it called `CoinController.cs` (`/Assets/Scripts`). Open that.
 
 ### CoinController.cs does the following:
 
