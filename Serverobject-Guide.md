@@ -129,9 +129,9 @@ There are 3 major constraints you need to be aware of as you develop your own SO
 
 1.They need to run the same way against a `.NET Standard` compiler as they do against a `.NET Core` compiler. This is because the server version is running in a .`NET Core` environment but we are syncing to the client by running the same updates against a client version of the SO. Fortunately, whenever you change an SO and come back to Unity, we automatically kick off the `.NET Core` compile so you will be able to catch any code that doesn’t compile in both environments.
 
-2.Don’t use threading or `async` processing within the SO. This will not result in any performance gains as the SO runs in a highly virtualized container. You will be charged for all of the clock time it takes to run SO updates. To keep costs down, instead of an SO waiting for something to occur, think about ways you can make that occurrence send a message to your SO.
+2. Don't try to using the namespace "UnityEngine" inside of a SO, as we are not including the Unity runtime in the server version.
 
-3.Because SO’s are routinely rebuilt based on their updates. You can not assign the results of a non-deterministic function to a field that is serialized. Non-deterministic functions refer to `Random`, `DateTime.Now`, `System.Guid`, or anything else where the outputs are not purely a function of the inputs.
+3.Because SO’s are routinely rebuilt based on their updates. You can not assign the results of a non-deterministic function to a field that is serialized. Non-deterministic functions refer to `Random`, `DateTime.Now`, `System.Guid`, or anything else where the outputs are not purely a function of the inputs.  Instead we can use Hooks as demonstrated below.
 
 This code WILL NOT work as intended:
 
