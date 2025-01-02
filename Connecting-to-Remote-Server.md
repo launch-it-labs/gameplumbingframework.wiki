@@ -79,3 +79,9 @@ Once you deploy a stack AWS will start billing you at around $10 a month if you 
 - **Monitor AWS**: You can also check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
 
 If you were following the hello world tutorial, you can now go to [part 2 and learn how to hook up UI](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
+
+## 8. Trouble Shooting 
+If you receive this error
+`Win32Exception: ApplicationName='aws', CommandLine='configure list-profiles --output json', CurrentDirectory='', Native error= The system cannot find the file specified.`
+
+Then either the aws cli was not properly installed on your computer, or GPF can't locate it in the default location.  You can specify the location within Unity by going to `GPF -> Project Settings` and scrolling to the bottom and setting the AWS Path.
