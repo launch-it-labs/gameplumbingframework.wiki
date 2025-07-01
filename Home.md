@@ -1,6 +1,6 @@
 # Welcome to the Game Plumbing Framework Wiki!
 
-**Game Plumbing Framework (GPF)** is a server-authoritative framework for building games and high-performance, real-time applications in C#. It empowers developers with a backend infrastructure and a reactive user interface, allowing them to focus on game logic by inheriting the infrastructure. We call this coding style **"infraless."** 
+**Game Plumbing Framework (GPF)** is a server-authoritative framework for building high-performance, real-time applications in C#. It provides an extendable backend infrastructure that keeps world data in sync with clients and a reactive user interface which keeps UI in sync with world data in a scalable and performant way.
 
 GPF has integrated support with Unity but can be adapted to work with other C# frontends such as Godot Mono, Stride3D, Unreal with UnrealCLR, Blazor (WebAssembly), Xamarin (MAUI), and Avalonia.
 
