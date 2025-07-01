@@ -153,7 +153,26 @@ System.Exception : You need to register type ServerObjects.HelloSO with the [Reg
 GPF.ServerObjects.HandlerDoesNotAcceptClientMessagesException : Message Handler for MyNameIs in HelloSO does not accept message from client.
 ```
 
-7. We can fix this by adding a `[FromClient]` to the MyNameIs Message Handler on line 16.  GPF makes you whitelist any handlers that should be messaged by the client for security reasons.
+7. We can fix this by adding a `[FromClient]` right above the MyNameIs Message Handler on line 16.  GPF makes you whitelist any handlers that should be messaged by the client for security reasons.
+
+```csharp
+namespace HelloWorld.SOs
+{
+    using GPF.ServerObjects;
+
+    [DataStorePath("sync.hello")]
+    [Register("hello")]
+    public class HelloSO : ServerObject
+    {
+        public string greeting = "What's your name?";
+
+        [FromClient]
+        public class MyNameIs : ServerObjectMessage
+        {
+            public string name;
+        }
+...
+```
 
 8.   Run the test again and observe the `Exception` in the test console:
 ```
