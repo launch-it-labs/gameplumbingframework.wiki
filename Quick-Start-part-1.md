@@ -14,7 +14,9 @@ _Click the image below to watch the Hello World part 1 video on YouTube._
 
 3. Download and double click the [GPF Starter Package and install all components.](https://downloads.gameplumbers.com/GamePlumbingFramework.unitypackage).
 
-4. Navigate to `Edit->Project Settings->Game Plumbing Framework` and set `Project Path` to `\ServerObjects` using the file browser.<br/>
+4. Navigate to `Edit->Project Settings->Game Plumbing Framework` and set `Server Objects Folder` to `\ServerObjects` using the file browser.<br/>
+
+![image](https://github.com/user-attachments/assets/a59d1209-7731-4d0c-8499-21413420a34e)
 
 ### Write SO
 
