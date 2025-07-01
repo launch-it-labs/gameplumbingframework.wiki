@@ -13,7 +13,7 @@ To enable remote backend deployment on AWS, install these tools:
 | Tool         | Verification Command | Required Version | Install Link |
 | ------------ | -------------------- | ---------------- | ------------ |
 | AWS CLI      | `aws --version`      | 2.0 or later     | <a href="https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html" target="_blank">Get AWS CLI</a> |
-| .NET 8.0 SDK | `dotnet --list-sdks` | 8.0              | <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank">Get .NET 8.0 SDK</a> |
+| .NET SDK | `dotnet --list-sdks` | 8.0  or later           | <a href="https://dotnet.microsoft.com/en-us/download" target="_blank">Get .NET SDK</a> |
 
 ## 3. Set Up Your AWS Account
 
