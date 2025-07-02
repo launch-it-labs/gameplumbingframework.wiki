@@ -1,5 +1,3 @@
-# <center>Connect to GPF Remote Server in 10 Minutes</center>
-
 ## 1. If you have not installed the GPF package, install it.
 - **Download and Setup**: 
 1. Create a new Unity Project
