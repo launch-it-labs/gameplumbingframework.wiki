@@ -16,7 +16,11 @@ public static readonly SOID<HelloSO> Main = new("main");
 
 1.Create and save a new `Scene` from the `Project` window under `Assets\Scenes` called `HelloWorld`
 
-2.Select that scene from the `Hierarchy` window, add an empty `GameObject`, call it `Controller`, and add a new script component to it called `HelloWorldController`. This is where we will instantiate `Syncer` (and thus get access to `ServerObjects`). This script will also contain our button callback code.
+2.Select that scene from the `Hierarchy` window, add an empty `GameObject`, call it `Controller`, and add a new script component to it called `HelloWorldController`. 
+In GPF Controllers serve two purposes:
+* They instantiate a `Syncer`.  Syncer maintains the connection to the backend, provides a way of accessing server objects, and ensures server objects are in sync between server and client. 
+
+* The controller will also contain our button callback code.
 
 3.Open the newly created script and replace the `using` block with these lines:
 
