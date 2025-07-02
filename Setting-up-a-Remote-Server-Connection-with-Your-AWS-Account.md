@@ -85,7 +85,7 @@ If you were following the hello world tutorial, you can now go to [part 2 and le
 
 
 ## 8. Deactivate
-Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  You can reactivate deactivated stacks quickly.  If you change Server Object code though, you should do a full redeploy because the only way GPF can synchronize serverobjects from the backend to the frontend is if the definitions for those server objects match.
+Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  Deactivating removes every trace of the stack from AWS so you don't get charged but leaves the configuration and compiled DLLS locally so you can reactivate deactivated stacks relatively quickly.  If you change Server Object code though, you should do a full redeploy because the only way GPF can synchronize serverobjects from the backend to the frontend is if the definitions for those server objects match.
 
 ## 9. Trouble Shooting 
 If you receive this error
