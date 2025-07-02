@@ -86,11 +86,13 @@ Notice that, inside of `SendName`, we are now using `Syncer.Send` instead of awa
 
 ### Running the Game
 We've made some changes, and so it's a good time to try to run the game to make sure everything is working correctly.  
-Let's be ambitious and try to run the game remotely.  Make sure that under `GPF -> Project Settings` the backend type is AWS_FARGATE and the stack is the stack we had previously deployed.   Take note that the color indicator near the stack name is yellow now, a warning that we have updated a server object without redeploying.  Run the game now and check for errors.
+Let's be ambitious and try to run the game remotely.  Make sure that under `GPF -> Project Settings` the backend type is AWS_FARGATE and the stack is the stack we had previously deployed.   Take note that the color indicator near the stack name is yellow now, a warning that we have updated a server object without redeploying.  
+
+If you try to run the game in this state you will have an error that says `Client version does not match.`. 
+
+Click `Redeploy` and then `Deploy` on the deploy window and wait for the stack deploy to be completed and run the game.
 
 If you see the "Directory not found" error, it means we haven't correctly told the project settings what folder contains server objects.  Do this by finding your "ServerObjects" folder (where HelloSO lives) after clicking the find button.
-
-You should have an error that says `Client version does not match.`.  This is because the backend needs to be re-deployed so our changes to HelloSO are up.  You can re-deploy simply by clicking the "redeploy" button. Once redeployed, run the game and check out the datastore explorer while the game runs.
 
 ### View game state with DataStore Explorer
 
