@@ -50,13 +50,19 @@ _We use your AWS ID to ensure the correct installation and track registrations. 
 
 ## 5. Configure Unity for Remote Mode
 
-In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli), and enter your API Key that you received from letstalk@gameplumbers.com.  Then add all regions you are interested in working with
+In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli), and enter your API Key that you received from letstalk@gameplumbers.com.  Then add all regions you are interested in working with.
+
+![image](https://github.com/user-attachments/assets/ad939774-ead8-4785-ac70-afe3c9950d5d)
+
 
 ## 6. Deploy It!
 Under stack manager click `Deploy New` to deploy a new stack.
 - You will need to select a region and come up with a stack name.
 - The simplest way is to not "Use DNS".  
 - If you have a domain and certificate setup, you can "Use DNS" and select the domain.  [Here is how to setup a domain and certificate](https://www.youtube.com/watch?v=vTKGTy6vCSA)  
+
+![image](https://github.com/user-attachments/assets/f00fd1bc-62d7-41ca-8425-b03bf538e4d5)
+
 
 This process takes 3-5 minutes. Verify the deployment in your AWS console under `CloudFormation`.
 
