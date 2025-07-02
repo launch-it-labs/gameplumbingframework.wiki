@@ -4,7 +4,7 @@
 [2 - part 2](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
 
 # Guides
-[Connecting with Remote Server](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
+[Connecting with Remote Server](/launch-it-labs/gameplumbingframework/wiki/Setting-up-a-Remote-Server-Connection-with-Your-AWS-Account)
 
 [Major GPF Components](/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
 
