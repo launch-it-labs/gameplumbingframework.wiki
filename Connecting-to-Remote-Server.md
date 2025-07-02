@@ -32,11 +32,11 @@ We use AWS to streamline development backend deployment. This setup is for devel
 
 ### 3.3 Generate CLI Access Keys
 
-- **Create Keys**: After creating the user,  click on the user and click `Create access key` and choose `Command Line Interface (CLI)` and generate and download the access keys (`.csv` file).
+- **Create Keys**: After creating the user, click on the user in the IAM `Users` list, then click the `Security Credentials` tab and click `Create access key` and choose `Command Line Interface (CLI)` and generate and download the access keys (`.csv` file).
 - **Store Keys Securely**: Keep the Access Key ID and Secret Access Key safe; they cannot be retrieved later.
 
 ### 3.4 Configure AWS CLI
-- **Configure CLI**: Run `aws configure --profile gpf_cli` in your terminal, input your access keys, choose a default region to whichever region is closest to you, and set the output format to `json`.
+- **Configure CLI**: Run `aws configure --profile gpf_cli` in your local terminal, input the Access Key ID and AWS Secret Access Key from the downloaded csv (they should also present in the aws console UI), choose a default region to whichever region is closest to you, and set the output format to `json`.
 
 Common `region` choices based on location:
 North America: us-east-1 (Virginia) or us-west-2 (Oregon)
