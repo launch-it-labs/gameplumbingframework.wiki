@@ -253,8 +253,8 @@ Run the test again and it should turn green.
 ### Deploy SO
 `ServerObjects` are made to be developed using a mock cloud, until they work, and at which point they should be deployed and ran remotely. In order to demonstrate this, we must now deploy our SOs.
 
-Now you will need to follow these instructions to set it up so we can deploy to a remote server. 
-[Connecting to a remote server.](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
+Running GPF with mockcloud allows you to develop quickly locally, but at some point you will want to test multiplayer or persistence functionality for real and you will need a real remote server.  You can follow these instructions to set it up where you can easily deploy and manage servers using AWS from a Unity UI. You will need an AWS account though.
+[Connecting to a remote server via AWS.](/launch-it-labs/gameplumbingframework/wiki/Connecting-to-Remote-Server)
 
 <center><h2>
     Congratulations! You've just built and deployed a ServerObject.</h2></center>
