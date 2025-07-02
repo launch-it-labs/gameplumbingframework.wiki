@@ -72,19 +72,22 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 
 [Learn about configuring future deployments here.](/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations)
 
-### Deactivate
-Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  You can reactivate deactivated stacks quickly.  If you change Server Object code though, you should do a full redeploy.
-
-
 ## 7. Run Unit Tests Remotely
 
 - **Set Backend**: Go to `GPF -> Settings` and switch `Backend Type` to `Fargate`. Under stack choose the stack you just deployed
-- **Run Tests**: Run the unit tests in `Test Runner` again. These may take longer due to network delays.
-- **Monitor AWS**: You can also check your AWS console for activity in the `CloudFormation` section, particularly in the ECSCluster logs.
+![image](https://github.com/user-attachments/assets/85febf04-3d1b-496e-91f3-9a56117ebe11)
+
+- **Run Tests**: Run the unit tests in `Test Runner` again. Tests that use Syncer (eg HelloWorldTest) will take slightly longer due to network delays.
+- **Monitor AWS**: You can also check your AWS console for activity in the `CloudFormation` section.  Clicking into the stack will give you tabs for "Events" (all of the log messages) and "Resources" ( a list of all of the AWS resources that went into the stack)
+![image](https://github.com/user-attachments/assets/de15de07-3069-4592-a27c-27bf8b87adb3)
 
 If you were following the hello world tutorial, you can now go to [part 2 and learn how to hook up UI](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
 
-## 8. Trouble Shooting 
+
+## 8. Deactivate
+Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  You can reactivate deactivated stacks quickly.  If you change Server Object code though, you should do a full redeploy.
+
+## 9. Trouble Shooting 
 If you receive this error
 `Win32Exception: ApplicationName='aws', CommandLine='configure list-profiles --output json', CurrentDirectory='', Native error= The system cannot find the file specified.`
 
