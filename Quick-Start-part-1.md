@@ -265,7 +265,7 @@ Running GPF with mockcloud allows you to develop quickly locally, but at some po
 ***
 
 ### Troubleshooting
-* Error: 
+## Error: 
 
 `Game Plumbing Framework Server Library Failed to Build`\
 `Stage: Scanner ServerObjectFolder for class definitions`\
