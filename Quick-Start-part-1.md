@@ -272,7 +272,7 @@ Running GPF with mockcloud allows you to develop quickly locally, but at some po
 `Output:`\
 `C:\Users\samli\GPFTestDec2024\Temp\GPFClassScanner\Program.csproj : error NU1101: Unable to find package MsgPack.Cli. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages`
 
-Solution:
+#### Solution
 
 In the terminal, run:
 
