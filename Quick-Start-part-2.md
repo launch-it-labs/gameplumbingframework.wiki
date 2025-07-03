@@ -96,8 +96,6 @@ If you try to run the game in this state you will have an error that says `Clien
 
 Click `Redeploy` and then `Deploy` on the deploy window and wait for the stack deploy to be completed and run the game.
 
-If you continue to get `Client version does not match.` just delete the stack and redeploy a fresh stack. 
-
 If you see the "Directory not found" error, it means we haven't correctly told the project settings what folder contains server objects.  Do this by finding your "ServerObjects" folder (where HelloSO lives) after clicking the find button.
 
 ### View game state with DataStore Explorer
