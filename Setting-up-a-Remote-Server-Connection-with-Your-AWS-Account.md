@@ -26,7 +26,7 @@ We use AWS to streamline development backend deployment. This setup is for devel
 
 ### 3.2 Assign Permissions
 - **Permissions**: Under "Set permissions", Choose `Attach policies directly` and attach the `AdministratorAccess` policy.
--- If you want a more refined policy, you can add [this policy](https://github.com/launch-it-labs/gameplumbingframework/wiki/GPF-%E2%80%90-AWS-Permissions-JSON) as a custom inline policy instead.
+> * If you want a more refined policy, you can add [this policy](https://github.com/launch-it-labs/gameplumbingframework/wiki/GPF-%E2%80%90-AWS-Permissions-JSON) as a custom inline policy instead.
 - **Review and Create**: Proceed through the "Next" steps and click "Create User". 
 
 ### 3.3 Generate CLI Access Keys
