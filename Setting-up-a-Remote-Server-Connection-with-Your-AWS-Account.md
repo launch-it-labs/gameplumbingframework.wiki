@@ -42,7 +42,7 @@ North America: us-east-1 (Virginia) or us-west-2 (Oregon)
 Europe: eu-west-1 (Ireland) or eu-central-1 (Frankfurt)
 Asia Pacific: ap-northeast-1 (Tokyo) or ap-southeast-1 (Singapore)
 
-- **Verify Configuration**: Test with `aws iam list-attached-user-policies --profile gpf_cli` to ensure proper configuration.
+- **Verify Configuration**: Test with `aws configure list --profile gpf_cli` to ensure proper configuration.
 
 ## 4. Register Your AWS Account ID
 
