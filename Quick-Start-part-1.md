@@ -87,7 +87,7 @@ namespace HelloWorldTests
 
 5.Open it and edit it so it looks like this:<br/>
 
-```
+```csharp
 namespace HelloWorldTests
 {
     using System.Threading.Tasks;
