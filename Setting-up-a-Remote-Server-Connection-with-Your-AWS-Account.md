@@ -44,19 +44,14 @@ Asia Pacific: ap-northeast-1 (Tokyo) or ap-southeast-1 (Singapore)
 
 - **Verify Configuration**: Test with `aws configure list --profile gpf_cli` to ensure proper configuration.
 
-## 4. Register Your AWS Account ID
+## 4. Configure Unity for Remote Mode
 
-_We use your AWS ID to ensure the correct installation and track registrations. Your ID is stored securely and not shared._
-[Register here](https://gpf-public.s3.us-west-2.amazonaws.com/registration_form.html)
+In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli),   Then add all regions you are interested in working with.  Once you have added all interesting regions, clicking scan will allow previously deployed stacks to populate.
 
-## 5. Configure Unity for Remote Mode
-
-In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli), and enter your API Key that you received from letstalk@gameplumbers.com.  Then add all regions you are interested in working with.
-
-![image](https://github.com/user-attachments/assets/ad939774-ead8-4785-ac70-afe3c9950d5d)
+<img width="873" height="504" alt="image" src="https://github.com/user-attachments/assets/2d79007a-223d-4baf-ba47-2b996cfdeca4" />
 
 
-## 6. Deploy It!
+## 5. Deploy It!
 Under stack manager click `Deploy New` to deploy a new stack.
 - You will need to select a region and come up with a stack name.
 - The simplest way is to not "Use DNS".  
@@ -73,7 +68,7 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 
 [Learn about configuring future deployments here.](/launch-it-labs/gameplumbingframework/wiki/Deploy-Configurations)
 
-## 7. Run Unit Tests Remotely
+## 6. Run Unit Tests Remotely
 
 - **Set Backend**: Go to `GPF -> Settings` and switch `Backend Type` to `Fargate`. Under stack choose the stack you just deployed
 ![image](https://github.com/user-attachments/assets/85febf04-3d1b-496e-91f3-9a56117ebe11)
@@ -85,10 +80,10 @@ You’ll need to redeploy whenever you modify a `ServerObject` for remote testin
 If you were following the hello world tutorial, you can now go to [part 2 and learn how to hook up UI](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-2)
 
 
-## 8. Deactivate
+## 7. Deactivate
 Once you deploy a stack AWS will start billing you at around $10 a month if you choose to keep the stack up.  We recommend "Deactivating" development stacks when your not testing to save money.  You can do this from Unity, just go to `GPF -> Stack Manager` and make sure all stacks are deactivated when you don't need to use them.  Deactivating removes every trace of the stack from AWS so you don't get charged but leaves the configuration and compiled DLLS locally so you can reactivate deactivated stacks relatively quickly.  If you change Server Object code though, you should do a full redeploy because the only way GPF can synchronize serverobjects from the backend to the frontend is if the definitions for those server objects match.
 
-## 9. Trouble Shooting 
+## 8. Trouble Shooting 
 If you receive this error
 `Win32Exception: ApplicationName='aws', CommandLine='configure list-profiles --output json', CurrentDirectory='', Native error= The system cannot find the file specified.`
 
