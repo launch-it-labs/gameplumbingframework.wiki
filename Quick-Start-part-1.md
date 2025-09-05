@@ -41,7 +41,7 @@ namespace HelloWorld.SOs
 
         private void Handler(MyNameIs message)
         {
-          
+            greeting = "Hello " + message.name;
         }
 
         public override string ToString()
