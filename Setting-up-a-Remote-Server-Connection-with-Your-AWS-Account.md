@@ -48,7 +48,7 @@ Asia Pacific: ap-northeast-1 (Tokyo) or ap-southeast-1 (Singapore)
 
 In Unity, navigate to `GPF -> Stack Manager`.  Click Refresh so your profiles load. Choose the AWS Profile you setup (gpf_cli),   Then add all regions you are interested in working with.  Once you have added all interesting regions, clicking scan will allow previously deployed stacks to populate.
 
-<img width="870" height="359" alt="image" src="https://github.com/user-attachments/assets/bd51e498-1b74-4f0b-b8af-1a6a7372ee96" />
+<img width="865" height="501" alt="image" src="https://github.com/user-attachments/assets/ecdcd327-1977-4669-bdc4-089fc4460562" />
 
 ## 5. Deploy It!
 Under stack manager click `Deploy New` to deploy a new stack.
