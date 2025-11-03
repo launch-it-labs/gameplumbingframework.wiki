@@ -743,7 +743,7 @@ public class PaymentProcessorSO : ServerObject
 
         request.Headers.Add("Authorization", $"Bearer {apiKey}");
         request.Content = new StringContent(
-            $"{{\"amount\": {amount}, \"currency\": \"USD\"}}",
+            $"{% raw %}{{\"amount\": {amount}, \"currency\": \"USD\"}}{% endraw %}",
             System.Text.Encoding.UTF8,
             "application/json"
         );
