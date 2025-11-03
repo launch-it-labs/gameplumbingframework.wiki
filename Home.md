@@ -1,204 +1,146 @@
-# Welcome to the Game Plumbing Framework Wiki!
+﻿# GPF Documentation
 
-**Game Plumbing Framework (GPF)** is a server-authoritative framework for building high-performance, real-time applications in C#. It provides an extendable backend infrastructure that keeps world data in sync with clients and a reactive user interface which keeps UI in sync with world data in a scalable and performant way.
+**[← Back to Main README](../README)**
 
-GPF has integrated support with Unity but can be adapted to work with other C# frontends such as Godot Mono, Stride3D, Unreal with UnrealCLR, Blazor (WebAssembly), Xamarin (MAUI), and Avalonia.
+---
+
+## Quick Access
+
+- [Quick Start Guide](QUICKSTART.md) - Build your first application state (30 minutes)
+- [Cheat Sheet](CHEATSHEET.md) - One-page syntax reference
+- [Glossary](GLOSSARY.md) - GPF terminology reference
+- [Why GPF?](WHY_GPF.md) - Decision guide
+
+---
 
 ## Key Components of GPF
 
-1. **ServerObject:** A server-authoritative construct that manages a portion of the game state.
-2. **DataStore:** A global data store where all renderable data resides on the client. GPF automatically synchronizes the DataStore with the world state determined on the server.
-3. **ViewBindings:** Highly reusable UI components that subscribe to and draw data from the DataStore.
-4. **Test Framework:** A robust framework for developing and testing ServerObjects.
+GPF is built around four core components that work together to eliminate backend infrastructure code.
 
-## ServerObjects Primer
-<!--
-@TODO: Update Video
-_Click the image below to watch the ServerObject primer video on YouTube._
-[![Server Development Video](https://img.youtube.com/vi/IFlMi8HI8vE/0.jpg)](https://www.youtube.com/watch?v=IFlMi8HI8vE)
--->
+**Application State** - Server-authoritative constructs that manage your game state. You define fields and message handlers; GPF handles persistence, networking, and scaling.
 
-Building a game can be broken down into two fundamental responsibilities:
+**DataStore** - A global data store where all renderable data resides on the client. GPF automatically synchronizes the DataStore with the world state determined on the server.
 
-- **Managing Game State**
-- **Managing UI**
+**ViewBindings** - Reusable UI components that subscribe to and draw data from the DataStore. When application state changes, ViewBindings auto-update the UI.
 
-Within a synchronous, server-authoritative architecture, the sequence can be further broken down:
+**Test Framework** - A framework for developing and testing your application. The fully simulated backend lets you run the entire server inside Unity for rapid iteration, which is helpful when you're debugging game logic without deploying to the cloud.
 
-```mermaid
-    graph TD;
-    subgraph Client
-        id1([1.UI draws game state])
-        --> id2([2.UI produces update])
-        --> id3([3.Update sent to backend])
-        end
-    subgraph Backend
-        id3
-        --> id4([4.Update received])
-        --> id5([5.Game state updated])
-        --> id6([6.Game state persisted])
-        --> id7([7.Game state pushed to clients])
-  end
-```
-All the "backend" functionality is encapsulated in a construct we call a `ServerObject` (SO). When you extend `ServerObject`, you create an object that manages a portion of the game state.
+See [Architectural Patterns](guides/ARCHITECTURAL_PATTERNS.md) for detailed patterns and best practices.
 
-### Examples of ServerObjects
+---
 
-Some components you might write as an SO include:
+## Core Guides
 
-- **Player Account**
-- **Leaderboard**
-- **Matchmaker**
-- **Match**
+Essential guides for building with GPF:
 
-The implementation of your SO determines what state it manages and how that state is updated. To customize an SO, you need to:
+- [Architectural Patterns](guides/ARCHITECTURAL_PATTERNS.md) - PlayerSO, View, Singleton patterns
+- [Security Guide](guides/SECURITY_GUIDE.md) - Validate input, prevent vulnerabilities
+- [Testing Guide](guides/TESTING_GUIDE.md) - Simulated backend, unit tests, integration tests
+- [Authentication Guide](guides/AUTHENTICATION_GUIDE.md) - OAuth integration, session management
+- [DataStore Sync](guides/DATASTORE_SYNC.md) - How data synchronization works
+- [Development Workflow](guides/DEVELOPMENT_WORKFLOW.md) - Feature development process
+- [Scheduling Guide](guides/SCHEDULING_GUIDE.md) - Delayed messages, recurring tasks
+- [Production Readiness](guides/PRODUCTION_READINESS.md) - Production checklist
+- [External Integrations](guides/EXTERNAL_INTEGRATIONS.md) - Third-party services
 
-- Define the SO fields representing the state you want to manage.
-- Handle messages by updating those fields, sending messages to other SOs, or both.
+---
 
-Once the SO is functioning, our `ViewBindings` let you easily connect SO fields to the UI, often without needing to write additional code.
+## Reference Documentation
 
-### Example: CoinLeaderboardSO
+Complete API and technical references:
 
-The `CoinLeaderboardSO` [Coin Flipper/ Leaderboard](https://github.com/launch-it-labs/gameplumbingframework/wiki/Coin-Flipper-Leaderboard-Walkthrough) was developed and tested in about 2 hours, requiring only 50 lines of code.
+- [API Reference](reference/API_REFERENCE.md) - Complete API documentation
+- [Attribute Reference](reference/ATTRIBUTE_REFERENCE.md) - All GPF attributes explained
+- [Testing API Reference](reference/TESTING_API_REFERENCE.md) - Testing framework API
+- [ServerObject Guide](reference/SERVEROBJECT_GUIDE.md) - Application state fundamentals
+- [Major Components](reference/MAJOR_COMPONENTS.md) - Component overview
 
-In this example, the state consists of a `Dictionary` called `scores`, which GPF automatically persists and syncs to all relevant clients. The `Handler` functions update the state and/or send messages.
+---
 
-```csharp
-// This class is not [Syncable]
-// Even with the id, users cannot access its contents
-// No Handlers will have the [FromClient] on them
-[Register("coin_leaderboard")]
-public class CoinLeaderboardSO : ServerObject
-{
-    [ExpandData]
-    public class LeaderboardRow
-    {
-        public string username;
-        public int score;
-    }
+## Advanced Topics
 
-    // Use the same SOID to create a singleton
-    public static readonly SOID<CoinLeaderboardSO> MainSoid = new("main");
+Deep dives into advanced features:
 
-    public const int TOP_SCORE_RETURN_LENGTH = 3;
+- [Advanced Patterns](advanced/ADVANCED_PATTERNS.md) - Complex scenarios, optimizations
+- [ViewBindings](advanced/viewbindings/INDEX.md) - Complete ViewBindings documentation
+  - [Understanding Props](advanced/viewbindings/PROPS.md) - Props system deep dive
+  - [Provided ViewBindings](advanced/viewbindings/PROVIDED_BINDINGS.md) - Built-in bindings
+  - [Building Custom ViewBindings](advanced/viewbindings/CUSTOM_BINDINGS.md) - Create your own
 
-    public const float MAX_UPDATE_RATE = 0.3f;
+---
 
-    public Dictionary<SOID<CoinPlayerSO>, LeaderboardRow> scores = new();
+## Deployment
 
-    public bool scoresChanged;
+Deployment and infrastructure guides:
 
-    public DateTime lastSendTime;
+- [Deployment Guide](deployment/DEPLOYMENT_GUIDE.md) - AWS deployment walkthrough
+- [AWS Setup Guide](deployment/AWS_SETUP_GUIDE.md) - Detailed AWS configuration
+- [Deploy Configurations](deployment/DEPLOY_CONFIGURATIONS.md) - Configuration reference
+- [AWS Permissions](deployment/AWS_PERMISSIONS.md) - IAM policy JSON
 
-    public bool waitingForRefresh;
+---
 
-    public class SendScore : ServerObjectMessage, ITimeStampReceiver
-    {
-        public string Username { get; set; }
-        public int Score { get; set; }
+## Tutorials
 
-        public DateTime timestamp { get; set; }
-    }
+Step-by-step walkthroughs:
 
-    // Add or update a user's score and username
-    private void Handler(SendScore message)
-    {
-        this.scores[message.Source.GetSOID()] = new LeaderboardRow { username = message.Username, score = message.Score };
-        this.scoresChanged = true;
-        this.SendScoresToView(message.timestamp);
-    }
+- [Tutorials Index](TUTORIALS.md) - Complete tutorial overview
+- [Coin Flipper Walkthrough](tutorials/coin-flipper-walkthrough.md) - Single-player + leaderboard
+- [Rock Paper Scissors Walkthrough](tutorials/matchmaker-walkthrough.md) - Multiplayer matchmaking
 
+---
 
-    public class Refresh : ServerObjectMessage, ITimeStampReceiver
-    {
-        public DateTime timestamp { get; set; }
-    }
-    // Send the scores to the view after a delay, this allows for rate limiting and prevents flooding users with updates
-    private void Handler(Refresh message)
-    {
-        this.waitingForRefresh = false;
-        this.UpdateView(message.timestamp);
-    }
+## Community
 
-    /// <summary>
-    /// This SO is not syncable. Players see the scores through a separate, sysncable, view SO
-    /// This allows us to rate limit the updates that get sent to players
-    /// It also allows us to keep player secret data hidden
-    /// </summary>
-    private void SendScoresToView(DateTime timestamp)
-    {
-        // Limit the rate that we update the viewable LeaderBoard to conserve bandwidth
-        var secondsSinceLastUpdate = (timestamp - this.lastSendTime).TotalSeconds;
-        if (secondsSinceLastUpdate >= MAX_UPDATE_RATE)
-        {
-            this.UpdateView(timestamp);
-        }
-        else
-        {
-            this.RefreshAfterDelay();
-        }
-    }
+Community resources:
 
-    /// <summary>
-    /// Calculated the latest top scores and update all the player's top scores views
-    /// </summary>
-    private void UpdateView(DateTime timestamp)
-    {
-        // Send the top scores to the view
-        var topScores = this.FindTopScores();
-        var topScoresSoid = new SOID<CoinTopScoresSO>(this.Id);
-        this.Send(topScoresSoid, new CoinTopScoresSO.SetTopScores { Scores = topScores });
-        this.lastSendTime = timestamp;
-        this.scoresChanged = false;
-    }
+- [Contact & Support](community/CONTACT.md) - Discord, email, GitHub
+- [Downloads](community/DOWNLOADS.md) - Download packages and examples
+- [Feature Tasking Guide](community/FEATURE_TASKING_GUIDE.md) - Task breakdown strategies
 
-    /// <summary>
-    /// To prevent flooding, we want to limit how frequently we update the top score view
-    /// Schedule a refresh for later, or wait for the refresh if it is already scheduled
-    /// </summary>
-    private void RefreshAfterDelay()
-    {
-        if (!this.waitingForRefresh && this.scoresChanged)
-        {
-            this.Send(this.Id, new Refresh(), MAX_UPDATE_RATE);
-            this.waitingForRefresh = true;
-        }
-    }
+---
 
-    private LeaderboardRow[] FindTopScores()
-    {
-        var count = TOP_SCORE_RETURN_LENGTH < this.scores.Count ? TOP_SCORE_RETURN_LENGTH : this.scores.Count;
+## Learning Paths
 
-        var topScores = this.scores.OrderByDescending(entry => entry.Value.score).Take(count).ToArray();
-        var result = new LeaderboardRow[count];
-        for (var i = 0; i < topScores.Length; i++)
-        {
-            result[i] = topScores[i].Value;
-        }
-        return result;
-    }
-}
-```
-# Conclusion 
+If you're new to GPF, here are some suggested learning paths depending on your goals.
 
-When writing SOs, developers focus can focus on server authoritative logic because GPF automatically handles: 
+### Path 1: Absolute Beginner
 
-- Persistence
-- Syncing state to subscribed clients
-- Update UI as state changes
+Start here if you're completely new to GPF. The Quick Start Guide takes about 30 minutes and walks you through building your first application. After that, the Coin Flipper tutorial shows you a complete working example. Once you've built something yourself, the Architectural Patterns guide will help you understand when to use different design patterns.
 
-GPF also makes developing SOs easy in a number of ways:
+1. [Quick Start Guide](QUICKSTART.md)
+2. [Coin Flipper Tutorial](tutorials/coin-flipper-walkthrough.md)
+3. [Architectural Patterns](guides/ARCHITECTURAL_PATTERNS.md)
 
-- `MockCloud` enables `SOs` to be developed within Unity and without waiting for deploys
-- `MockCloud` enables the debugger to oversee the full stack, so breakpoints in your `ServerObjects` can be triggered from gameplay
-- `SOs` can be tested independently
-- Auto-generate diagrams to illustrate how they are interact
-- `SO's` can be deployed to a serverless AWS backend through the Unity Editor
-- UI inspector that uses autocomplete to find game state
+### Path 2: Building UI
 
-Finally, GPF handles deployment for you by including a stack management panel from inside of Unity.  Developers can easily spin up a stack for their branch and test multiplayer functionality with others.
+If you already understand application state and want to focus on connecting your UI to server state, start with the ViewBindings guide. The Props system is key to understanding how data flows from your state to UI components. The DataStore Sync guide explains the underlying synchronization mechanism.
 
-[Component Overview](/launch-it-labs/gameplumbingframework/wiki/Major-GPF-Components/)
+1. [ViewBindings Guide](advanced/viewbindings/INDEX.md)
+2. [Understanding Props](advanced/viewbindings/PROPS.md)
+3. [DataStore Sync](guides/DATASTORE_SYNC.md)
 
-[Quick Start](/launch-it-labs/gameplumbingframework/wiki/Quick-Start-part-1)
+### Path 3: Production Deployment
+
+If you're ready to deploy a production game, start with the Security Guide to validate your input handling. The Deployment Guide walks you through deployment setup. The Production Readiness checklist helps you verify everything is ready.
+
+1. [Security Guide](guides/SECURITY_GUIDE.md)
+2. [Deployment Guide](deployment/DEPLOYMENT_GUIDE.md)
+3. [Production Readiness](guides/PRODUCTION_READINESS.md)
+
+---
+
+## Quick Reference
+
+| I want to... | Guide |
+|--------------|-------|
+| Get started with GPF | [Quick Start](QUICKSTART.md) |
+| Understand core patterns | [Architectural Patterns](guides/ARCHITECTURAL_PATTERNS.md) |
+| Connect UI to data | [ViewBindings](advanced/viewbindings/INDEX.md) |
+| Secure my game | [Security Guide](guides/SECURITY_GUIDE.md) |
+| Deploy to AWS | [Deployment Guide](deployment/DEPLOYMENT_GUIDE.md) |
+| See all APIs | [API Reference](reference/API_REFERENCE.md) |
+
+---
+
+**[← Back to Main README](../README)**
